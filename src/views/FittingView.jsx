@@ -2,6 +2,10 @@
 // Generated from overland4x4-prototype/fitting.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
+import HeaderSearch from "@/components/layout/HeaderSearch";
+import FitFaq from "@/components/fitting/fit-faq";
+import YardVisit from "@/components/fitting/yard-visit";
+import FitPartsCarousel from "@/components/fitting/fit-parts-carousel";
 import { DCLogic, useDC } from "@/proto/runtime";
 
 class FittingLogic extends DCLogic {
@@ -111,35 +115,7 @@ export default function FittingView() {
                 </Link>{" "}
               </nav>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
-                <button
-                  type="button"
-                  aria-label="Search"
-                  className="glass"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "999px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
-                </button>{" "}
+                <HeaderSearch />{" "}
                 <Link
                   href="/profile"
                   aria-label="My account"
@@ -283,7 +259,7 @@ export default function FittingView() {
                 </svg>
                 Workshop open
               </span>{" "}
-              <span style={{ fontSize: "20px", fontWeight: "500" }}>Mon–Sat · [HOURS]</span>{" "}
+              <span style={{ fontSize: "20px", fontWeight: "500" }}>Mon–Sat · 8am – 5pm</span>{" "}
               <span style={{ fontSize: "15px", color: "rgba(255,255,255,0.7)" }}>
                 Walk in. No appointment needed.
               </span>{" "}
@@ -466,886 +442,86 @@ export default function FittingView() {
             </ol>
           </div>
         </section>{" "}
-        <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: "16px",
-              marginBottom: "28px",
-            }}
-          >
-            <div>
-              <span
-                style={{
-                  fontSize: "14px",
-                  fontWeight: "500",
-                  letterSpacing: "1.5px",
-                  textTransform: "uppercase",
-                  color: "#2b6cc4",
-                }}
-              >
-                What we fit
-              </span>{" "}
-              <h2
-                style={{
-                  margin: "8px 0 0",
-                  fontSize: "clamp(30px, 3.4vw, 46px)",
-                  fontWeight: "700",
-                  letterSpacing: "-1px",
-                  lineHeight: "1.1",
-                }}
-              >
-                Parts our workshop fits
-              </h2>
-            </div>{" "}
-            <span style={{ fontSize: "15px", color: "#5b6470", maxWidth: "380px" }}>
-              Not sure about your part? Ask us on WhatsApp before you buy.
-            </span>{" "}
-          </div>{" "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "16px" }}>
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#e8eef8",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-headlight.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>Lights</span>
-            </Link>{" "}
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#eef0f3",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-bullbar.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>{"Bull bars & body"}</span>
-            </Link>{" "}
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#e8eef8",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-mirror.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>Mirrors</span>
-            </Link>{" "}
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#fbefe2",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-suspension.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>Suspension</span>
-            </Link>{" "}
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#eef0f3",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-wheel.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>{"Wheels & tyres"}</span>
-            </Link>{" "}
-            <Link
-              href="/categories/lights"
-              className="ftile"
-              style={{
-                background: "#ffffff",
-                borderRadius: "24px",
-                padding: "12px",
-                textDecoration: "none",
-                color: "#1b1f24",
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-              <span
-                style={{
-                  height: "130px",
-                  borderRadius: "18px",
-                  background: "#eef0f3",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src="/assets/part-radiator.svg"
-                  alt=""
-                  style={{ width: "68%", height: "74%", objectFit: "contain" }}
-                />
-              </span>
-              <span style={{ padding: "0 6px 6px", fontSize: "16px", fontWeight: "500" }}>Radiators</span>
-            </Link>
-          </div>{" "}
-        </section>{" "}
-        <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
-          <h2
-            style={{
-              margin: "0 0 24px",
-              fontSize: "clamp(30px, 3.4vw, 46px)",
-              fontWeight: "700",
-              letterSpacing: "-1px",
-              lineHeight: "1.1",
-            }}
-          >
-            Good to know
-          </h2>{" "}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-            <div
-              style={{
-                flex: "1 1 260px",
-                display: "flex",
-                gap: "16px",
-                padding: "24px",
-                borderRadius: "24px",
-                background: "#ffffff",
-              }}
-            >
-              <span
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "16px",
-                  background: "#fdecec",
-                  color: "#c62f34",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flex: "none",
-                }}
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" />
-                </svg>
-              </span>
-              <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ fontSize: "17px", fontWeight: "500" }}>Only at our yard</span>
-                <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5b6470" }}>
-                  We don’t offer home, roadside or mobile fitting.
-                </span>
-              </span>
-            </div>{" "}
-            <div
-              style={{
-                flex: "1 1 260px",
-                display: "flex",
-                gap: "16px",
-                padding: "24px",
-                borderRadius: "24px",
-                background: "#ffffff",
-              }}
-            >
-              <span
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "16px",
-                  background: "#dbe7f7",
-                  color: "#2360b8",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flex: "none",
-                }}
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M3 10h18M8 3v4M16 3v4" />
-                </svg>
-              </span>
-              <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ fontSize: "17px", fontWeight: "500" }}>No appointment</span>
-                <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5b6470" }}>
-                  Just come in during opening hours. Busy days may mean a short wait.
-                </span>
-              </span>
-            </div>{" "}
-            <div
-              style={{
-                flex: "1 1 260px",
-                display: "flex",
-                gap: "16px",
-                padding: "24px",
-                borderRadius: "24px",
-                background: "#ffffff",
-              }}
-            >
-              <span
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "16px",
-                  background: "#fbefe2",
-                  color: "#c46a14",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flex: "none",
-                }}
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 12V4h8l10 10-8 8z" />
-                  <circle cx="7.5" cy="7.5" r="1.5" />
-                </svg>
-              </span>
-              <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ fontSize: "17px", fontWeight: "500" }}>Fitting price</span>
-                <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5b6470" }}>
-                  [FITTING PRICE] per part, shown at checkout when you add fitting.
-                </span>
-              </span>
-            </div>{" "}
-            <div
-              style={{
-                flex: "1 1 260px",
-                display: "flex",
-                gap: "16px",
-                padding: "24px",
-                borderRadius: "24px",
-                background: "#ffffff",
-              }}
-            >
-              <span
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "16px",
-                  background: "#e9f5eb",
-                  color: "#2f8a3b",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flex: "none",
-                }}
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
-                  <path d="M8.5 12l2.5 2.5 4.5-5" />
-                </svg>
-              </span>
-              <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                <span style={{ fontSize: "17px", fontWeight: "500" }}>Checked before you leave</span>
-                <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#5b6470" }}>
-                  We test the part on your vehicle once it’s fitted.
-                </span>
-              </span>
-            </div>
-          </div>{" "}
-        </section>{" "}
-        <section id="visit" style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
-          <div
-            style={{
-              borderRadius: "32px",
-              overflow: "hidden",
-              background: "#0f1216",
-              color: "#ffffff",
-              display: "flex",
-              flexWrap: "wrap",
-            }}
-          >
-            <div style={{ flex: "3 1 480px", minHeight: "360px", position: "relative" }}>
-              <img
-                src="/assets/map-yard.svg"
-                alt="Map showing the yard location"
-                style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>{" "}
-            <div style={{ flex: "2 1 360px", padding: "36px", display: "flex", flexDirection: "column", gap: "14px" }}>
-              <span
-                style={{
-                  fontSize: "14px",
-                  fontWeight: "500",
-                  letterSpacing: "1.5px",
-                  textTransform: "uppercase",
-                  color: "#9fc3ef",
-                }}
-              >
-                Visit the workshop
-              </span>{" "}
-              <h2 style={{ margin: "0", fontSize: "30px", fontWeight: "700", letterSpacing: "-1px" }}>
-                OverLand4x4 yard
-              </h2>{" "}
-              <span
-                style={{
-                  display: "flex",
-                  gap: "10px",
-                  fontSize: "16px",
-                  lineHeight: "1.5",
-                  color: "rgba(255,255,255,0.85)",
-                }}
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9fc3ef"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                [ADDRESS], [CITY]
-              </span>{" "}
+        <FitPartsCarousel />{" "}
+        <section className="gtk" aria-labelledby="gtk-title">
+          {/* Photo from Pexels (29181492): mechanic working on a transmission in a workshop. */}
+          <div className="gtk-media">
+            <img src="/assets/cta/fitting-bay.jpg" alt="A mechanic working in the workshop" loading="lazy" decoding="async" />
+            <div className="gtk-hours">
+              <i aria-hidden="true" />
               <div>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    padding: "10px 0",
-                    borderBottom: "1px solid rgba(255,255,255,0.12)",
-                    fontSize: "15px",
-                  }}
-                >
-                  <span style={{ color: "rgba(255,255,255,0.75)" }}>Monday – Friday</span>
-                  <span style={{ fontWeight: "500" }}>[HOURS]</span>
-                </div>{" "}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    padding: "10px 0",
-                    borderBottom: "1px solid rgba(255,255,255,0.12)",
-                    fontSize: "15px",
-                  }}
-                >
-                  <span style={{ color: "rgba(255,255,255,0.75)" }}>Saturday</span>
-                  <span style={{ fontWeight: "500" }}>[HOURS]</span>
-                </div>{" "}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    padding: "10px 0",
-                    borderBottom: "1px solid rgba(255,255,255,0.12)",
-                    fontSize: "15px",
-                  }}
-                >
-                  <span style={{ color: "rgba(255,255,255,0.75)" }}>Sunday</span>
-                  <span style={{ fontWeight: "500" }}>Closed</span>
+                <strong>On-site workshop</strong>
+                <span>Open Mon–Sat, 8am – 5pm</span>
+              </div>
+            </div>
+          </div>
+          <div className="gtk-content">
+            <span className="gtk-eyebrow">Before you come in</span>
+            <h2 id="gtk-title" className="gtk-title">
+              Good to know
+            </h2>
+            <p className="gtk-sub">A few things to check before you bring your 4x4 to the workshop.</p>
+            <ul className="gtk-list">
+            {[
+              {
+                title: "Only at our yard",
+                text: "We don’t offer home, roadside or mobile fitting.",
+                icon: <path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5" />,
+              },
+              {
+                title: "No appointment",
+                text: "Just come in during opening hours. Busy days may mean a short wait.",
+                icon: (
+                  <>
+                    <rect x="4" y="5" width="16" height="15" rx="2" />
+                    <path d="M4 10h16M9 3v4M15 3v4" />
+                  </>
+                ),
+              },
+              {
+                title: "Fitting price",
+                text: "[FITTING PRICE] per part, shown at checkout when you add fitting.",
+                icon: (
+                  <>
+                    <path d="M3 12V4h8l10 10-8 8z" />
+                    <circle cx="7.5" cy="8.5" r="1.2" />
+                  </>
+                ),
+              },
+              {
+                title: "Checked before you leave",
+                text: "We test the part on your vehicle once it’s fitted.",
+                icon: (
+                  <>
+                    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+                    <path d="M8.5 12l2.5 2.5 4.5-5" />
+                  </>
+                ),
+              },
+            ].map((item) => (
+              <li key={item.title} className="gtk-item">
+                <span className="gtk-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {item.icon}
+                  </svg>
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
                 </div>
-              </div>{" "}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "8px" }}>
-                <a
-                  href="#"
-                  style={{
-                    flex: "1 1 160px",
-                    height: "52px",
-                    borderRadius: "999px",
-                    background: "#ffffff",
-                    color: "#1b1f24",
-                    textDecoration: "none",
-                    fontWeight: "500",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  Get directions
-                </a>{" "}
-                <Link
-                  href="/contact"
-                  style={{
-                    flex: "1 1 160px",
-                    height: "52px",
-                    borderRadius: "999px",
-                    background: "#3fa34d",
-                    color: "#1b1f24",
-                    textDecoration: "none",
-                    fontWeight: "500",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
-                  }}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
-                  </svg>
-                  WhatsApp us
-                </Link>{" "}
-              </div>{" "}
-            </div>{" "}
-          </div>{" "}
+              </li>
+            ))}
+            </ul>
+            <Link href="/contact" className="gtk-btn">
+              Ask us a question
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
         </section>{" "}
-        <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
-          <span
-            style={{
-              fontSize: "14px",
-              fontWeight: "500",
-              letterSpacing: "1.5px",
-              textTransform: "uppercase",
-              color: "#2b6cc4",
-            }}
-          >
-            FAQ
-          </span>{" "}
-          <h2
-            style={{
-              margin: "8px 0 28px",
-              fontSize: "clamp(30px, 3.4vw, 46px)",
-              fontWeight: "700",
-              letterSpacing: "-1px",
-              lineHeight: "1.1",
-            }}
-          >
-            Fitting questions
-          </h2>{" "}
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div className="faq" style={{ borderRadius: "24px", background: v.fqb0, padding: "4px 8px" }}>
-              <button
-                type="button"
-                onClick={v.fq0}
-                aria-expanded={v.fqe0}
-                style={{
-                  width: "100%",
-                  minHeight: "64px",
-                  padding: "12px 16px",
-                  border: "0",
-                  background: "transparent",
-                  font: "inherit",
-                  fontSize: "18px",
-                  fontWeight: "500",
-                  color: "#1b1f24",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "16px",
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
-              >
-                Do I need to book a fitting time?
-                <span
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "999px",
-                    background: "#f1f3f6",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: "none",
-                    transform: `rotate(${v.fqr0 ?? ""})`,
-                    transition: "transform .25s",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>{" "}
-              {v.fqo0 ? (
-                <>
-                  <p
-                    style={{
-                      margin: "0",
-                      padding: "0 16px 18px",
-                      fontSize: "16px",
-                      lineHeight: "1.6",
-                      color: "#5b6470",
-                      maxWidth: "760px",
-                    }}
-                  >
-                    No. There are no appointments. Bring your vehicle to the yard during opening hours and we’ll fit
-                    your part.
-                  </p>
-                </>
-              ) : null}{" "}
-            </div>{" "}
-            <div className="faq" style={{ borderRadius: "24px", background: v.fqb1, padding: "4px 8px" }}>
-              <button
-                type="button"
-                onClick={v.fq1}
-                aria-expanded={v.fqe1}
-                style={{
-                  width: "100%",
-                  minHeight: "64px",
-                  padding: "12px 16px",
-                  border: "0",
-                  background: "transparent",
-                  font: "inherit",
-                  fontSize: "18px",
-                  fontWeight: "500",
-                  color: "#1b1f24",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "16px",
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
-              >
-                Can you come to my home or garage?
-                <span
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "999px",
-                    background: "#f1f3f6",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: "none",
-                    transform: `rotate(${v.fqr1 ?? ""})`,
-                    transition: "transform .25s",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>{" "}
-              {v.fqo1 ? (
-                <>
-                  <p
-                    style={{
-                      margin: "0",
-                      padding: "0 16px 18px",
-                      fontSize: "16px",
-                      lineHeight: "1.6",
-                      color: "#5b6470",
-                      maxWidth: "760px",
-                    }}
-                  >
-                    No. We only fit parts at our on-site workshop at the yard.
-                  </p>
-                </>
-              ) : null}{" "}
-            </div>{" "}
-            <div className="faq" style={{ borderRadius: "24px", background: v.fqb2, padding: "4px 8px" }}>
-              <button
-                type="button"
-                onClick={v.fq2}
-                aria-expanded={v.fqe2}
-                style={{
-                  width: "100%",
-                  minHeight: "64px",
-                  padding: "12px 16px",
-                  border: "0",
-                  background: "transparent",
-                  font: "inherit",
-                  fontSize: "18px",
-                  fontWeight: "500",
-                  color: "#1b1f24",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "16px",
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
-              >
-                How long does fitting take?
-                <span
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "999px",
-                    background: "#f1f3f6",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: "none",
-                    transform: `rotate(${v.fqr2 ?? ""})`,
-                    transition: "transform .25s",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>{" "}
-              {v.fqo2 ? (
-                <>
-                  <p
-                    style={{
-                      margin: "0",
-                      padding: "0 16px 18px",
-                      fontSize: "16px",
-                      lineHeight: "1.6",
-                      color: "#5b6470",
-                      maxWidth: "760px",
-                    }}
-                  >
-                    Most parts take [X–Y] minutes. Bigger jobs can take longer, and we’ll tell you when you arrive.
-                  </p>
-                </>
-              ) : null}{" "}
-            </div>{" "}
-            <div className="faq" style={{ borderRadius: "24px", background: v.fqb3, padding: "4px 8px" }}>
-              <button
-                type="button"
-                onClick={v.fq3}
-                aria-expanded={v.fqe3}
-                style={{
-                  width: "100%",
-                  minHeight: "64px",
-                  padding: "12px 16px",
-                  border: "0",
-                  background: "transparent",
-                  font: "inherit",
-                  fontSize: "18px",
-                  fontWeight: "500",
-                  color: "#1b1f24",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "16px",
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
-              >
-                Can you fit a part I bought somewhere else?
-                <span
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "999px",
-                    background: "#f1f3f6",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: "none",
-                    transform: `rotate(${v.fqr3 ?? ""})`,
-                    transition: "transform .25s",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>{" "}
-              {v.fqo3 ? (
-                <>
-                  <p
-                    style={{
-                      margin: "0",
-                      padding: "0 16px 18px",
-                      fontSize: "16px",
-                      lineHeight: "1.6",
-                      color: "#5b6470",
-                      maxWidth: "760px",
-                    }}
-                  >
-                    [ANSWER FROM THE OWNER]
-                  </p>
-                </>
-              ) : null}{" "}
-            </div>{" "}
-          </div>{" "}
-        </section>{" "}
+        <YardVisit />{" "}
+        <FitFaq />{" "}
         <SiteFooter />
       </div>{" "}
     </>

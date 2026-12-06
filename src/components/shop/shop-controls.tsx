@@ -89,13 +89,16 @@ export function VehicleSelects() {
   );
 }
 
-export function SortSelect() {
+export function SortSelect({ className }: { className?: string }) {
   const [sort, setSort] = useState("newest");
   return (
     <Select value={sort} onValueChange={setSort}>
       <SelectTrigger
         aria-label="Sort"
-        className="h-12 w-auto min-w-[230px] gap-3 rounded-full border-0 bg-white px-5 shadow-none transition-colors hover:bg-[#f7f9fb] focus:ring-2 focus:ring-[#2b6cc4] focus:ring-offset-0"
+        className={cn(
+          "h-12 w-auto min-w-[230px] gap-3 rounded-full border-0 bg-white px-5 shadow-none transition-colors hover:bg-[#f7f9fb] focus:ring-2 focus:ring-[#2b6cc4] focus:ring-offset-0",
+          className,
+        )}
       >
         <span className="!flex items-center gap-2 text-[15px]">
           <span className="text-sm text-[#5b6470]">Sort</span>

@@ -2,6 +2,7 @@
 // Generated from overland4x4-prototype/request-part.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
+import HeaderSearch from "@/components/layout/HeaderSearch";
 import { DCLogic, useDC } from "@/proto/runtime";
 
 class RequestPartLogic extends DCLogic {
@@ -195,35 +196,7 @@ export default function RequestPartView() {
                 </Link>{" "}
               </nav>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
-                <button
-                  type="button"
-                  aria-label="Search"
-                  className="glass"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "999px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
-                </button>{" "}
+                <HeaderSearch />{" "}
                 <Link
                   href="/profile"
                   aria-label="My account"
@@ -1553,7 +1526,7 @@ export default function RequestPartView() {
               </span>{" "}
               <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                 <span style={{ fontWeight: "500" }}>Quicker on WhatsApp</span>
-                <span style={{ fontSize: "14px", color: "#aab2bd" }}>Send a photo of the old part to [PHONE]</span>
+                <span style={{ fontSize: "14px", color: "#aab2bd" }}>Send a photo of the old part to (07) 5550 4000</span>
               </span>{" "}
             </Link>{" "}
             <div

@@ -33,15 +33,15 @@ export default function SiteFooter({ marginTop = 112 }) {
           <ul className="ft-contact">
             <li>
               <MapPin size={17} aria-hidden="true" />
-              [ADDRESS], [CITY]
+              12 Sample Street, Rocklea QLD 4106
             </li>
             <li>
               <Phone size={17} aria-hidden="true" />
-              <a href="#">[PHONE]</a>
+              <a href="tel:+61755504000">(07) 5550 4000</a>
             </li>
             <li>
               <Clock size={17} aria-hidden="true" />
-              Mon–Sat, [HOURS]
+              Mon–Sat, 8am – 5pm
             </li>
             <li>
               <MessageCircle size={17} aria-hidden="true" />

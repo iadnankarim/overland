@@ -2,6 +2,8 @@
 // Generated from overland4x4-prototype/shop-parts.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
+import HeaderSearch from "@/components/layout/HeaderSearch";
+import HelpBand from "@/components/layout/HelpBand";
 import { ShopPagination, SortSelect, VehicleSelects } from "@/components/shop/shop-controls";
 import { DCLogic, useDC } from "@/proto/runtime";
 
@@ -154,35 +156,7 @@ export default function ShopPartsView() {
                 </Link>{" "}
               </nav>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
-                <button
-                  type="button"
-                  aria-label="Search"
-                  className="glass"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "999px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
-                </button>{" "}
+                <HeaderSearch />{" "}
                 <Link
                   href="/profile"
                   aria-label="My account"
@@ -1437,87 +1411,8 @@ export default function ShopPartsView() {
             <ShopPagination />
           </div>{" "}
         </section>{" "}
-        <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "112px 24px 0" }}>
-          <div
-            style={{
-              borderRadius: "32px",
-              background: "#dbe7f7",
-              padding: "48px",
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "24px",
-            }}
-          >
-            <div style={{ maxWidth: "620px" }}>
-              <h2
-                style={{
-                  margin: "0",
-                  fontSize: "clamp(28px, 3vw, 40px)",
-                  fontWeight: "700",
-                  letterSpacing: "-1px",
-                  lineHeight: "1.15",
-                }}
-              >
-                Can’t find your part?
-              </h2>{" "}
-              <p style={{ margin: "12px 0 0", fontSize: "18px", lineHeight: "1.55", color: "#3a3f47" }}>
-                Most of our stock is still on the vehicles. Send a photo and we’ll check the yard for you.
-              </p>{" "}
-            </div>{" "}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-              <a
-                href="#"
-                style={{
-                  height: "60px",
-                  padding: "0 28px",
-                  borderRadius: "999px",
-                  background: "#1b1f24",
-                  color: "#ffffff",
-                  textDecoration: "none",
-                  fontWeight: "500",
-                  fontSize: "17px",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                }}
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#3fa34d"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" />
-                </svg>
-                Chat on WhatsApp
-              </a>{" "}
-              <a
-                href="#"
-                style={{
-                  height: "60px",
-                  padding: "0 28px",
-                  borderRadius: "999px",
-                  background: "#ffffff",
-                  color: "#1b1f24",
-                  textDecoration: "none",
-                  fontWeight: "500",
-                  fontSize: "17px",
-                  display: "inline-flex",
-                  alignItems: "center",
-                }}
-              >
-                Call [PHONE]
-              </a>{" "}
-            </div>{" "}
-          </div>{" "}
-        </section>
+        {/* Photo from Pexels (39375375): Land Cruisers on the road at sunset. */}
+        <HelpBand image="/assets/cta/sunset.jpg" imagePosition="50% 70%" />
         <SiteFooter />
       </div>{" "}
     </>

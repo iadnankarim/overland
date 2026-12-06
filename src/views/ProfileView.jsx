@@ -2,6 +2,8 @@
 // Generated from overland4x4-prototype/profile.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
 import SiteFooter from "@/components/layout/SiteFooter";
+import HeaderSearch from "@/components/layout/HeaderSearch";
+import { MAKE_LOGO_PATHS } from "@/components/home/make-logo-paths";
 import { DCLogic, useDC } from "@/proto/runtime";
 
 class ProfileLogic extends DCLogic {
@@ -10,7 +12,7 @@ class ProfileLogic extends DCLogic {
     this.state = {
       edit: false,
       saved: false,
-      d: { name: "Ali Khan", phone: "[PHONE]", email: "ali@example.com", city: "[CITY]" },
+      d: { name: "Ali Khan", phone: "0491 570 156", email: "ali@example.com", city: "Brisbane" },
       draft: null,
       car2: true,
       t: [true, true, false],
@@ -64,7 +66,7 @@ export default function ProfileView() {
       <div style={{ width: "100%", background: "#f1f3f6" }}>
         <section aria-label="My profile" style={{ padding: "16px 16px 0" }}>
           <div
-            className="page-hero"
+            className="page-hero is-account"
             style={{
               position: "relative",
               borderRadius: "32px",
@@ -139,35 +141,7 @@ export default function ProfileView() {
                 </Link>{" "}
               </nav>{" "}
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
-                <button
-                  type="button"
-                  aria-label="Search"
-                  className="glass"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "999px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>
-                </button>{" "}
+                <HeaderSearch />{" "}
                 <Link
                   href="/profile"
                   aria-label="My account"
@@ -355,6 +329,7 @@ export default function ProfileView() {
           }}
         >
           <aside
+            className="acct-menu"
             aria-label="Account menu"
             style={{
               flex: "1 1 260px",
@@ -492,18 +467,7 @@ export default function ProfileView() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
               <Link
                 href="/orders"
-                className="lift"
-                style={{
-                  flex: "1 1 160px",
-                  background: "#ffffff",
-                  borderRadius: "24px",
-                  padding: "20px",
-                  textDecoration: "none",
-                  color: "#1b1f24",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
+                className="stat-card"
               >
                 <span
                   style={{
@@ -532,23 +496,12 @@ export default function ProfileView() {
                     <path d="M3 7l9 4 9-4M12 11v10" />
                   </svg>
                 </span>
-                <span style={{ fontSize: "30px", fontWeight: "700", letterSpacing: "-1px" }}>3</span>
-                <span style={{ fontSize: "14px", color: "#5b6470" }}>Orders</span>
+                <span className="stat-num">3</span>
+                <span className="stat-label">Orders</span>
               </Link>{" "}
               <Link
                 href="/orders"
-                className="lift"
-                style={{
-                  flex: "1 1 160px",
-                  background: "#ffffff",
-                  borderRadius: "24px",
-                  padding: "20px",
-                  textDecoration: "none",
-                  color: "#1b1f24",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
+                className="stat-card"
               >
                 <span
                   style={{
@@ -578,23 +531,12 @@ export default function ProfileView() {
                     <circle cx="17" cy="18" r="2" />
                   </svg>
                 </span>
-                <span style={{ fontSize: "30px", fontWeight: "700", letterSpacing: "-1px" }}>1</span>
-                <span style={{ fontSize: "14px", color: "#5b6470" }}>On the way</span>
+                <span className="stat-num">1</span>
+                <span className="stat-label">On the way</span>
               </Link>{" "}
               <a
                 href="#garage"
-                className="lift"
-                style={{
-                  flex: "1 1 160px",
-                  background: "#ffffff",
-                  borderRadius: "24px",
-                  padding: "20px",
-                  textDecoration: "none",
-                  color: "#1b1f24",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
+                className="stat-card"
               >
                 <span
                   style={{
@@ -624,23 +566,12 @@ export default function ProfileView() {
                     <circle cx="17" cy="18" r="2" />
                   </svg>
                 </span>
-                <span style={{ fontSize: "30px", fontWeight: "700", letterSpacing: "-1px" }}>{v.carCount}</span>
-                <span style={{ fontSize: "14px", color: "#5b6470" }}>Vehicles</span>
+                <span className="stat-num">{v.carCount}</span>
+                <span className="stat-label">Vehicles</span>
               </a>{" "}
               <a
                 href="#"
-                className="lift"
-                style={{
-                  flex: "1 1 160px",
-                  background: "#ffffff",
-                  borderRadius: "24px",
-                  padding: "20px",
-                  textDecoration: "none",
-                  color: "#1b1f24",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
+                className="stat-card"
               >
                 <span
                   style={{
@@ -668,694 +599,205 @@ export default function ProfileView() {
                     <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
                   </svg>
                 </span>
-                <span style={{ fontSize: "30px", fontWeight: "700", letterSpacing: "-1px" }}>2</span>
-                <span style={{ fontSize: "14px", color: "#5b6470" }}>Saved parts</span>
+                <span className="stat-num">2</span>
+                <span className="stat-label">Saved parts</span>
               </a>
             </div>{" "}
-            <section
-              style={{
-                background: "#ffffff",
-                borderRadius: "28px",
-                padding: "28px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "20px",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-                <h2 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>Personal details</h2>{" "}
-                {v.viewMode ? (
-                  <>
-                    <button
-                      type="button"
-                      className="obtn"
-                      onClick={v.startEdit}
-                      style={{
-                        height: "44px",
-                        padding: "0 18px",
-                        borderRadius: "999px",
-                        border: "1px solid #c9ced6",
-                        background: "#ffffff",
-                        color: "#1b1f24",
-                        font: "inherit",
-                        fontWeight: "500",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M4 20h4L19 9l-4-4L4 16z" />
-                      </svg>
-                      Edit
-                    </button>
-                  </>
-                ) : null}{" "}
+            <section className="ac" aria-labelledby="ac-details">
+              <header className="ac-head">
+                <div>
+                  <h2 id="ac-details">Personal details</h2>
+                  <p>Used for your orders and pickup.</p>
+                </div>
                 {v.saved ? (
-                  <>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                        padding: "6px 12px",
-                        borderRadius: "999px",
-                        background: "#e9f5eb",
-                        fontSize: "14px",
-                        fontWeight: "500",
-                      }}
-                    >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#3fa34d"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12l5 5 9-10" />
-                      </svg>
-                      Saved
-                    </span>
-                  </>
-                ) : null}{" "}
-              </div>{" "}
-              <div
-                style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px" }}
-              >
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  {v.viewMode ? (
-                    <>
-                      <span style={{ fontSize: "13px", color: "#5b6470" }}>Full name</span>
-                      <span style={{ fontSize: "17px", fontWeight: "500" }}>{v.name}</span>
-                    </>
-                  ) : null}{" "}
-                  {v.editMode ? (
-                    <>
-                      <label className="field">
-                        Full name
-                        <input type="text" value={v.name ?? ""} onChange={v.on_name} />
-                      </label>
-                    </>
-                  ) : null}{" "}
-                </div>{" "}
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  {v.viewMode ? (
-                    <>
-                      <span style={{ fontSize: "13px", color: "#5b6470" }}>Phone / WhatsApp</span>
-                      <span style={{ fontSize: "17px", fontWeight: "500" }}>{v.phone}</span>
-                    </>
-                  ) : null}{" "}
-                  {v.editMode ? (
-                    <>
-                      <label className="field">
-                        Phone / WhatsApp
-                        <input type="tel" value={v.phone ?? ""} onChange={v.on_phone} />
-                      </label>
-                    </>
-                  ) : null}{" "}
-                </div>{" "}
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  {v.viewMode ? (
-                    <>
-                      <span style={{ fontSize: "13px", color: "#5b6470" }}>Email</span>
-                      <span style={{ fontSize: "17px", fontWeight: "500" }}>{v.email}</span>
-                    </>
-                  ) : null}{" "}
-                  {v.editMode ? (
-                    <>
-                      <label className="field">
-                        Email
-                        <input type="email" value={v.email ?? ""} onChange={v.on_email} />
-                      </label>
-                    </>
-                  ) : null}{" "}
-                </div>{" "}
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  {v.viewMode ? (
-                    <>
-                      <span style={{ fontSize: "13px", color: "#5b6470" }}>City</span>
-                      <span style={{ fontSize: "17px", fontWeight: "500" }}>{v.city}</span>
-                    </>
-                  ) : null}{" "}
-                  {v.editMode ? (
-                    <>
-                      <label className="field">
-                        City
-                        <input type="text" value={v.city ?? ""} onChange={v.on_city} />
-                      </label>
-                    </>
-                  ) : null}{" "}
-                </div>{" "}
-              </div>{" "}
+                  <span className="ac-saved" role="status">
+                    Changes saved
+                  </span>
+                ) : null}
+                {!v.editMode ? (
+                  <button type="button" className="ac-btn" onClick={v.startEdit}>
+                    Edit
+                  </button>
+                ) : null}
+              </header>
+              <div className="ac-fields">
+                {[
+                  { key: "name", label: "Full name", type: "text" },
+                  { key: "phone", label: "Phone", type: "tel" },
+                  { key: "email", label: "Email", type: "email" },
+                  { key: "city", label: "City", type: "text" },
+                ].map((field) => (
+                  <label key={field.key} className="ac-field">
+                    <span>{field.label}</span>
+                    {v.editMode ? (
+                      <input type={field.type} value={v[field.key] ?? ""} onChange={v["on_" + field.key]} />
+                    ) : (
+                      <strong>{v[field.key]}</strong>
+                    )}
+                  </label>
+                ))}
+              </div>
               {v.editMode ? (
-                <>
-                  <div style={{ display: "flex", gap: "10px" }}>
-                    <button
-                      type="button"
-                      onClick={v.saveEdit}
-                      style={{
-                        height: "48px",
-                        padding: "0 24px",
-                        borderRadius: "999px",
-                        border: "0",
-                        background: "#2b6cc4",
-                        color: "#ffffff",
-                        font: "inherit",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                    >
-                      Save changes
-                    </button>{" "}
-                    <button
-                      type="button"
-                      className="obtn"
-                      onClick={v.cancelEdit}
-                      style={{
-                        height: "48px",
-                        padding: "0 22px",
-                        borderRadius: "999px",
-                        border: "1px solid #c9ced6",
-                        background: "#ffffff",
-                        color: "#1b1f24",
-                        font: "inherit",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                    >
-                      Cancel
-                    </button>{" "}
-                  </div>{" "}
-                </>
-              ) : null}{" "}
-            </section>{" "}
-            <section
-              id="garage"
-              style={{
-                background: "#ffffff",
-                borderRadius: "28px",
-                padding: "28px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-                <h2 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>My garage</h2>
-                <button
-                  type="button"
-                  className="obtn"
-                  onClick={v.addCar}
-                  style={{
-                    height: "44px",
-                    padding: "0 18px",
-                    borderRadius: "999px",
-                    border: "1px solid #c9ced6",
-                    background: "#ffffff",
-                    color: "#1b1f24",
-                    font: "inherit",
-                    fontWeight: "500",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
+                <footer className="ac-foot">
+                  <button type="button" className="ac-btn" onClick={v.cancelEdit}>
+                    Cancel
+                  </button>
+                  <button type="button" className="ac-btn is-primary" onClick={v.saveEdit}>
+                    Save changes
+                  </button>
+                </footer>
+              ) : null}
+            </section>
+            <section id="garage" className="ac" aria-labelledby="ac-garage">
+              <header className="ac-head">
+                <div>
+                  <h2 id="ac-garage">My garage</h2>
+                  <p>We show parts that fit these vehicles.</p>
+                </div>
+                <button type="button" className="ac-btn" onClick={v.addCar}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
                   Add vehicle
                 </button>
-              </div>{" "}
-              <div
-                style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "14px" }}
-              >
-                <div
-                  style={{
-                    borderRadius: "22px",
-                    border: "2px solid #2b6cc4",
-                    background: "#f3f7fd",
-                    padding: "16px",
-                    display: "flex",
-                    gap: "14px",
-                    alignItems: "center",
-                  }}
-                >
-                  <span
-                    style={{
-                      width: "112px",
-                      height: "72px",
-                      borderRadius: "16px",
-                      background: "#ffffff",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flex: "none",
-                    }}
-                  >
-                    <img src="/assets/vehicle-sand.svg" alt="" style={{ width: "100px" }} />
-                  </span>{" "}
-                  <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                    <span
-                      style={{
-                        alignSelf: "flex-start",
-                        padding: "2px 10px",
-                        borderRadius: "999px",
-                        background: "#2b6cc4",
-                        color: "#ffffff",
-                        fontSize: "12px",
-                        fontWeight: "500",
-                      }}
-                    >
-                      Default
-                    </span>
-                    <span style={{ fontSize: "17px", fontWeight: "500" }}>2018 Toyota Hilux SR5</span>
-                    <Link href="/shop" style={{ fontSize: "14px", fontWeight: "500" }}>
-                      Shop parts for this →
+              </header>
+              <ul className="ac-list">
+                <li className="ac-row">
+                  <span className="ac-mark" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={MAKE_LOGO_PATHS.toyota} />
+                    </svg>
+                  </span>
+                  <div className="ac-main">
+                    <strong>
+                      2018 Toyota Hilux SR5 <em>Default</em>
+                    </strong>
+                    <span>2.8L diesel · Automatic</span>
+                  </div>
+                  <div className="ac-actions">
+                    <Link href="/shop" className="ac-link">
+                      Shop parts
                     </Link>
-                  </span>{" "}
-                </div>{" "}
-                {v.car2 ? (
-                  <>
-                    <div
-                      style={{
-                        borderRadius: "22px",
-                        border: "1px solid #e2e5ea",
-                        padding: "16px",
-                        display: "flex",
-                        gap: "14px",
-                        alignItems: "center",
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: "112px",
-                          height: "72px",
-                          borderRadius: "16px",
-                          background: "#f1f3f6",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flex: "none",
-                        }}
-                      >
-                        <img src="/assets/vehicle-red.svg" alt="" style={{ width: "100px" }} />
-                      </span>{" "}
-                      <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                        <span style={{ fontSize: "17px", fontWeight: "500" }}>2012 Nissan Patrol Y61</span>
-                        <Link href="/shop" style={{ fontSize: "14px", fontWeight: "500" }}>
-                          Shop parts for this →
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={v.rmCar}
-                          style={{
-                            alignSelf: "flex-start",
-                            border: "0",
-                            background: "none",
-                            padding: "4px 0",
-                            font: "inherit",
-                            fontSize: "13px",
-                            color: "#c62f34",
-                            cursor: "pointer",
-                          }}
-                        >
-                          Remove
-                        </button>
-                      </span>{" "}
-                    </div>{" "}
-                  </>
-                ) : null}{" "}
-              </div>{" "}
-            </section>{" "}
-            <section
-              id="addresses"
-              style={{
-                background: "#ffffff",
-                borderRadius: "28px",
-                padding: "28px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-                <h2 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>Addresses</h2>
-                <button
-                  type="button"
-                  className="obtn"
-                  style={{
-                    height: "44px",
-                    padding: "0 18px",
-                    borderRadius: "999px",
-                    border: "1px solid #c9ced6",
-                    background: "#ffffff",
-                    color: "#1b1f24",
-                    font: "inherit",
-                    fontWeight: "500",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    cursor: "pointer",
-                  }}
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
+                  </div>
+                </li>
+                {v.car2 !== false ? (
+                  <li className="ac-row">
+                    <span className="ac-mark" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d={MAKE_LOGO_PATHS.nissan} />
+                      </svg>
+                    </span>
+                    <div className="ac-main">
+                      <strong>2012 Nissan Patrol Y61</strong>
+                      <span>Saved vehicle</span>
+                    </div>
+                    <div className="ac-actions">
+                      <Link href="/shop" className="ac-link">
+                        Shop parts
+                      </Link>
+                      <button type="button" className="ac-link is-quiet" onClick={v.rmCar}>
+                        Remove
+                      </button>
+                    </div>
+                  </li>
+                ) : null}
+              </ul>
+            </section>
+            <section id="addresses" className="ac" aria-labelledby="ac-addresses">
+              <header className="ac-head">
+                <div>
+                  <h2 id="ac-addresses">Addresses</h2>
+                  <p>Where we deliver your parts.</p>
+                </div>
+                <button type="button" className="ac-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
                   Add address
                 </button>
-              </div>{" "}
-              <div
-                style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "14px" }}
-              >
-                <div
-                  style={{
-                    borderRadius: "22px",
-                    border: "1px solid #e2e5ea",
-                    padding: "18px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontWeight: "500" }}>Home</span>
-                    <span
-                      style={{
-                        padding: "2px 10px",
-                        borderRadius: "999px",
-                        background: "#f1f3f6",
-                        fontSize: "12px",
-                        fontWeight: "500",
-                      }}
-                    >
-                      Default delivery
-                    </span>
-                  </span>
-                  <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#3a3f47" }}>
-                    [STREET ADDRESS]
-                    <br />
-                    [CITY], [POSTCODE]
-                  </span>
-                  <a href="#" style={{ fontSize: "14px", fontWeight: "500" }}>
-                    Edit
-                  </a>
-                </div>{" "}
-                <div
-                  style={{
-                    borderRadius: "22px",
-                    border: "1px solid #e2e5ea",
-                    padding: "18px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "6px",
-                  }}
-                >
-                  <span style={{ fontWeight: "500" }}>Work</span>
-                  <span style={{ fontSize: "15px", lineHeight: "1.5", color: "#3a3f47" }}>
-                    [STREET ADDRESS]
-                    <br />
-                    [CITY], [POSTCODE]
-                  </span>
-                  <a href="#" style={{ fontSize: "14px", fontWeight: "500" }}>
-                    Edit
-                  </a>
-                </div>{" "}
-              </div>{" "}
-            </section>{" "}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
-              <section style={{ flex: "1 1 340px", background: "#ffffff", borderRadius: "28px", padding: "28px" }}>
-                <h2
-                  style={{
-                    margin: "0",
-                    fontSize: "22px",
-                    fontWeight: "700",
-                    marginBottom: "4px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#2360b8"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
-                    <path d="M10 20a2 2 0 0 0 4 0" />
-                  </svg>
-                  Notifications
-                </h2>{" "}
-                <button
-                  type="button"
-                  onClick={v.tg1}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "14px",
-                    padding: "14px 0",
-                    border: "0",
-                    borderBottom: "1px solid #e2e5ea",
-                    background: "transparent",
-                    font: "inherit",
-                    color: "#1b1f24",
-                    textAlign: "left",
-                    cursor: "pointer",
-                    width: "100%",
-                  }}
-                >
-                  <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ fontWeight: "500" }}>New stock for my vehicles</span>
-                    <span style={{ fontSize: "14px", color: "#5b6470" }}>When parts for your garage arrive</span>
-                  </span>{" "}
-                  <span
-                    className="tog"
-                    style={{
-                      width: "48px",
-                      height: "28px",
-                      borderRadius: "999px",
-                      background: v.tgb1,
-                      position: "relative",
-                      flex: "none",
-                    }}
-                  >
-                    <span
-                      style={{
-                        position: "absolute",
-                        top: "3px",
-                        left: v.tgx1,
-                        width: "22px",
-                        height: "22px",
-                        borderRadius: "999px",
-                        background: "#ffffff",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
-                        transition: "left .2s",
-                      }}
-                    />
-                  </span>{" "}
-                </button>{" "}
-                <button
-                  type="button"
-                  onClick={v.tg2}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "14px",
-                    padding: "14px 0",
-                    border: "0",
-                    borderBottom: "1px solid #e2e5ea",
-                    background: "transparent",
-                    font: "inherit",
-                    color: "#1b1f24",
-                    textAlign: "left",
-                    cursor: "pointer",
-                    width: "100%",
-                  }}
-                >
-                  <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
-                    <span style={{ fontWeight: "500" }}>Deals by email</span>
-                    <span style={{ fontSize: "14px", color: "#5b6470" }}>Monthly offers, easy to unsubscribe</span>
-                  </span>{" "}
-                  <span
-                    className="tog"
-                    style={{
-                      width: "48px",
-                      height: "28px",
-                      borderRadius: "999px",
-                      background: v.tgb2,
-                      position: "relative",
-                      flex: "none",
-                    }}
-                  >
-                    <span
-                      style={{
-                        position: "absolute",
-                        top: "3px",
-                        left: v.tgx2,
-                        width: "22px",
-                        height: "22px",
-                        borderRadius: "999px",
-                        background: "#ffffff",
-                        boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
-                        transition: "left .2s",
-                      }}
-                    />
-                  </span>{" "}
-                </button>{" "}
-              </section>{" "}
-              <section
-                style={{
-                  flex: "1 1 340px",
-                  background: "#ffffff",
-                  borderRadius: "28px",
-                  padding: "28px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "12px",
-                }}
-              >
-                <h2
-                  style={{
-                    margin: "0",
-                    fontSize: "22px",
-                    fontWeight: "700",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                  }}
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#2360b8"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="5" y="11" width="14" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
-                  {"Login & security"}
-                </h2>{" "}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "12px 0",
-                    borderBottom: "1px solid #e2e5ea",
-                  }}
-                >
-                  <span>
-                    <span style={{ display: "block", fontWeight: "500" }}>Password</span>
-                    <span style={{ fontSize: "14px", color: "#5b6470" }}>Last changed [DATE]</span>
-                  </span>
-                  <button
-                    type="button"
-                    className="obtn"
-                    style={{
-                      height: "40px",
-                      padding: "0 16px",
-                      borderRadius: "999px",
-                      border: "1px solid #c9ced6",
-                      background: "#ffffff",
-                      font: "inherit",
-                      fontWeight: "500",
-                      cursor: "pointer",
-                    }}
-                  >
+              </header>
+              <ul className="ac-list">
+                {[
+                  { name: "Home", line: "8 Example Avenue, Brisbane 4000", isDefault: true },
+                  { name: "Work", line: "27 Sample Road, Brisbane 4000" },
+                ].map((address) => (
+                  <li key={address.name} className="ac-row">
+                    <div className="ac-main">
+                      <strong>
+                        {address.name} {address.isDefault ? <em>Default delivery</em> : null}
+                      </strong>
+                      <span>{address.line}</span>
+                    </div>
+                    <div className="ac-actions">
+                      <a href="#" className="ac-link">
+                        Edit
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="ac" aria-labelledby="ac-notify">
+              <header className="ac-head">
+                <div>
+                  <h2 id="ac-notify">Notifications</h2>
+                  <p>Choose what we send you.</p>
+                </div>
+              </header>
+              <ul className="ac-list">
+                {[
+                  { title: "New stock for my vehicles", text: "When parts for your garage arrive", on: (v.tgb1 ?? "#2b6cc4") === "#2b6cc4", toggle: v.tg1 },
+                  { title: "Deals by email", text: "Monthly offers, easy to unsubscribe", on: v.tgb2 === "#2b6cc4", toggle: v.tg2 },
+                ].map((item) => (
+                  <li key={item.title} className="ac-row">
+                    <div className="ac-main">
+                      <strong>{item.title}</strong>
+                      <span>{item.text}</span>
+                    </div>
+                    <button type="button" role="switch" aria-checked={item.on} aria-label={item.title} className="ac-switch" onClick={item.toggle}>
+                      <i />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="ac" aria-labelledby="ac-security">
+              <header className="ac-head">
+                <div>
+                  <h2 id="ac-security">{"Login & security"}</h2>
+                  <p>How you sign in to your account.</p>
+                </div>
+              </header>
+              <ul className="ac-list">
+                <li className="ac-row">
+                  <div className="ac-main">
+                    <strong>Password</strong>
+                    <span>Last changed 12 August 2026</span>
+                  </div>
+                  <button type="button" className="ac-btn">
                     Change
                   </button>
-                </div>{" "}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "12px 0",
-                    borderBottom: "1px solid #e2e5ea",
-                  }}
-                >
-                  <span>
-                    <span style={{ display: "block", fontWeight: "500" }}>Google account</span>
-                    <span style={{ fontSize: "14px", color: "#5b6470" }}>{v.gText}</span>
-                  </span>
-                  <button
-                    type="button"
-                    className="obtn"
-                    onClick={v.gToggle}
-                    style={{
-                      height: "40px",
-                      padding: "0 16px",
-                      borderRadius: "999px",
-                      border: "1px solid #c9ced6",
-                      background: "#ffffff",
-                      font: "inherit",
-                      fontWeight: "500",
-                      cursor: "pointer",
-                    }}
-                  >
+                </li>
+                <li className="ac-row">
+                  <div className="ac-main">
+                    <strong>Google account</strong>
+                    <span>{v.gText}</span>
+                  </div>
+                  <button type="button" className="ac-btn" onClick={v.gToggle}>
                     {v.gBtn}
                   </button>
-                </div>{" "}
-                <Link
-                  href="/login"
-                  style={{
-                    alignSelf: "flex-start",
-                    marginTop: "4px",
-                    fontSize: "14px",
-                    fontWeight: "500",
-                    color: "#c62f34",
-                  }}
-                >
-                  Delete account
-                </Link>{" "}
-              </section>{" "}
-            </div>{" "}
+                </li>
+                <li className="ac-row">
+                  <div className="ac-main">
+                    <strong>Delete account</strong>
+                    <span>Remove your account, garage and saved addresses.</span>
+                  </div>
+                  <Link href="/login" className="ac-btn is-danger">
+                    Delete
+                  </Link>
+                </li>
+              </ul>
+            </section>
           </div>{" "}
         </section>{" "}
         <SiteFooter />
