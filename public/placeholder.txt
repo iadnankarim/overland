@@ -1,0 +1,1 @@
+Placeholder for public assets. Add your images, icons and static files here.
