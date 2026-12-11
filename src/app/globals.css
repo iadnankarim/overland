@@ -115,8 +115,7 @@ a:hover {
     height: 76px;
   }
   /* Phones: tighter header sides so logo + search/account/cart/menu all fit (390px wide and up). */
-  section[aria-label="Featured"] > div > header,
-  .page-hero > header {
+  header:has(> .site-logo) {
     padding-left: 16px !important;
     padding-right: 16px !important;
     gap: 10px !important;
