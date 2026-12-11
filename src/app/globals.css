@@ -93,6 +93,29 @@ a:hover {
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
+/* Header logo (SiteLogo.jsx): one size for every page. Bigger than the old 56–72px. */
+.site-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  text-decoration: none;
+}
+.site-logo img {
+  display: block;
+  height: 120px;
+  width: auto;
+}
+@media (max-width: 1023px) {
+  .site-logo img {
+    height: 96px;
+  }
+}
+@media (max-width: 600px) {
+  .site-logo img {
+    height: 80px;
+  }
+}
+
 /* Main nav: glass pill, active page is a white segment (same pattern as the finder tabs) */
 .navlinks.glass {
   box-shadow:
@@ -3635,7 +3658,7 @@ a:hover {
 }
 .au-logo img {
   display: block;
-  height: 76px;
+  height: 110px;
   width: auto;
 }
 .au-logo {
@@ -3713,7 +3736,7 @@ a:hover {
 }
 .au-logo-small img {
   display: block;
-  height: 60px;
+  height: 84px;
   width: auto;
 }
 .au-heading h1 {
@@ -4498,7 +4521,7 @@ header:has(.hs.is-open) {
 }
 .ft-logo {
   display: block;
-  height: 84px;
+  height: 110px;
   width: auto;
 }
 .ft-about {

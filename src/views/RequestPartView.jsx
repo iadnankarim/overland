@@ -1,6 +1,7 @@
 "use client";
 // Generated from overland4x4-prototype/request-part.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
+import SiteLogo from "@/components/layout/SiteLogo";
 import SiteFooter from "@/components/layout/SiteFooter";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import { DCLogic, useDC } from "@/proto/runtime";
@@ -163,17 +164,7 @@ export default function RequestPartView() {
                 gap: "24px",
               }}
             >
-              <Link
-                href="/"
-                aria-label="OverLand 4x4 home"
-                style={{ display: "flex", alignItems: "center", textDecoration: "none" }}
-              >
-                <img
-                  src="/assets/overland-logo.png"
-                  alt="OverLand 4x4"
-                  style={{ height: "72px", width: "auto", display: "block" }}
-                />{" "}
-              </Link>{" "}
+              <SiteLogo />{" "}
               <nav
                 className="navlinks glass"
                 aria-label="Main"

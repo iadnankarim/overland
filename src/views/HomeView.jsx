@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
+import SiteLogo from "@/components/layout/SiteLogo";
 import SiteFooter from "@/components/layout/SiteFooter";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import HelpBand from "@/components/layout/HelpBand";
@@ -388,17 +389,7 @@ export default function HomeView() {
                 gap: "24px",
               }}
             >
-              <a
-                href="#"
-                aria-label="OverLand 4x4 home"
-                style={{ display: "flex", alignItems: "center", textDecoration: "none" }}
-              >
-                <img
-                  src="/assets/overland-logo.png"
-                  alt="OverLand 4x4"
-                  style={{ height: "clamp(56px, 8vh, 72px)", width: "auto", display: "block" }}
-                />{" "}
-              </a>{" "}
+              <SiteLogo />{" "}
               <nav
                 className="navlinks glass"
                 aria-label="Main"
