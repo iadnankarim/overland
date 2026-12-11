@@ -263,7 +263,7 @@ export default function CategoriesView() {
                       justifyContent: "center",
                     }}
                   >
-                    {v.cart}
+                    {v.cart ?? "0"}
                   </span>
                 </Link>{" "}
                 <button

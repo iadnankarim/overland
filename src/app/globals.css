@@ -689,6 +689,13 @@ a:hover {
   border-radius: 24px;
   color: #ffffff;
 }
+/* Darker frosted glass: over a busy photo (the Ranger hero) the plain glass turned bright spots, like the
+   roof light bar, into pale blurred boxes behind the text. */
+.glass.sp-vehicle {
+  background: rgba(13, 17, 23, 0.6);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
 .sp-vehicle-head {
   display: flex;
   align-items: center;
@@ -824,6 +831,10 @@ a:hover {
     right: auto;
     width: auto;
     margin: 12px 24px 0;
+  }
+  /* The card sits in a column here: let it be as tall as its content (its 420px flex-basis made it a tall empty slab). */
+  .page-hero > .sp-vehicle {
+    flex: none;
   }
 }
 
