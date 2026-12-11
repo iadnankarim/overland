@@ -56,11 +56,11 @@ class HomeLogic extends DCLogic {
   finderVals() {
     const st = this.state || {};
     const M = {
+      Ford: ["Ranger", "Everest"],
       Toyota: ["Hilux", "LandCruiser 200", "LandCruiser 79", "Prado", "Fortuner"],
       Nissan: ["Patrol", "Navara"],
       Mitsubishi: ["Pajero", "Triton"],
       Isuzu: ["D-Max", "MU-X"],
-      Ford: ["Ranger", "Everest"],
     };
     const years = [];
     for (let y = 2024; y >= 2005; y--) years.push(String(y));
@@ -90,6 +90,10 @@ class HomeLogic extends DCLogic {
       onPart: (e) => this.setState({ fPart: e.target.value }),
       onFindEarly: () => this.setState({ fHint: true }),
       onReset: () => this.setState({ fMake: "", fModel: "", fYear: "", fPart: "", fHint: false }),
+      pickRanger: () => this.setState({ fMake: "Ford", fModel: "Ranger", fYear: "", fHint: false }),
+      pickHilux: () => this.setState({ fMake: "Toyota", fModel: "Hilux", fYear: "", fHint: false }),
+      isRanger: make === "Ford" && model === "Ranger",
+      isHilux: make === "Toyota" && model === "Hilux",
       noSubmit: (e) => {
         if (e && e.preventDefault) e.preventDefault();
       },
@@ -194,7 +198,7 @@ const CATEGORIES = [
 // Promo banners after the category cards: two stacked cards on the left, one large card on the
 // right. When the row scrolls into view the large card slides in from the right and the left cards
 // from above and below (.promo-* in globals.css).
-// Photos from Pexels: lift 16342979 · fitting 11756878 · cruiser 18725446.
+// Photos from Pexels: lift 16342979 · fitting 11756878 · Hilux 18240251.
 const PROMO_SMALL = [
   {
     from: "top",
@@ -284,23 +288,100 @@ function PromoBanners() {
           ))}
         </div>
         <motion.div className="promo-card is-large" style={{ background: "#efebe6", opacity, scale, x: rightX }}>
-          <img className="promo-img" src="/assets/promo/cruiser.jpg" alt="" loading="lazy" decoding="async" />
+          <img className="promo-img" src="/assets/promo/hilux-wide.jpg" alt="" loading="lazy" decoding="async" />
           <div className="promo-text">
             <span className="promo-eyebrow">New in the yard</span>
-            <h3 className="promo-title is-large">Land Cruiser &amp; Hilux parts</h3>
+            <h3 className="promo-title is-large">Ranger &amp; Hilux parts</h3>
             <p className="promo-lede">
-              Lights, doors, axles and bull bars from Land Cruisers and Hiluxes we’ve just broken. Each part is
-              checked before it’s listed.
+              Lights, doors, axles and bull bars from Rangers and Hiluxes we’ve just broken. Each part is checked
+              before it’s listed.
             </p>
             <span className="promo-tag">From [PRICE]</span>
           </div>
-          <Link href="/shop" className="promo-link" aria-label="Shop now: Land Cruiser & Hilux parts">
+          <Link href="/shop" className="promo-link" aria-label="Shop now: Ranger & Hilux parts">
             Shop now
             <PromoArrow />
           </Link>
         </motion.div>
       </section>
     </div>
+  );
+}
+
+// Ranger and Hilux spotlight: the two vehicles most of the business is about. Photos from Pexels
+// (free licence): Ranger 16058147 · Hilux 19143577.
+const SPOTLIGHT = [
+  {
+    brand: "Ford",
+    title: "Ford Ranger parts",
+    text: "Lights, bull bars, engines, gearboxes, diffs and body panels for your Ranger, checked and photographed.",
+    chips: ["Lights", "Bull bars", "Engines", "Gearboxes"],
+    cta: "Shop Ranger parts",
+    img: "/assets/vehicles/ranger.jpg",
+    alt: "Orange Ford Ranger Wildtrak",
+  },
+  {
+    brand: "Toyota",
+    title: "Toyota Hilux parts",
+    text: "Headlights, turbos, diffs, suspension and body parts for your Hilux, tested before they are listed.",
+    chips: ["Lights", "Turbos", "Diffs", "Suspension"],
+    cta: "Shop Hilux parts",
+    img: "/assets/vehicles/hilux.jpg",
+    alt: "Close-up of a Toyota Hilux headlight",
+  },
+];
+
+function VehicleSpotlight() {
+  return (
+    <section
+      aria-labelledby="sv-title"
+      style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}
+    >
+      <div style={{ marginBottom: "32px" }}>
+        <span
+          style={{
+            fontSize: "14px",
+            fontWeight: "500",
+            letterSpacing: "1.5px",
+            textTransform: "uppercase",
+            color: "#2b6cc4",
+          }}
+        >
+          Shop by vehicle
+        </span>
+        <h2
+          id="sv-title"
+          style={{
+            margin: "8px 0 0",
+            fontSize: "clamp(26px, 2.6vw, 36px)",
+            fontWeight: "700",
+            letterSpacing: "-1px",
+            lineHeight: "1.1",
+          }}
+        >
+          Ford Ranger and Toyota Hilux specialists
+        </h2>
+      </div>
+      <div className="sv-grid">
+        {SPOTLIGHT.map((c) => (
+          <Link key={c.title} href="/shop" className="sv-card" aria-label={`${c.cta}`}>
+            <img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
+            <span className="sv-tag">{c.brand}</span>
+            <h3 className="sv-title">{c.title}</h3>
+            <p className="sv-text">{c.text}</p>
+            <ul className="sv-chips">
+              {c.chips.map((chip) => (
+                <li key={chip}>{chip}</li>
+              ))}
+            </ul>
+            <span className="sv-cta">
+              {c.cta}
+              <PromoArrow />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -562,7 +643,7 @@ export default function HomeView() {
                   }}
                 >
                   <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3fa34d" }} />
-                  New stock arriving every week
+                  Ford Ranger specialists
                 </span>{" "}
                 <h1
                   className="hero-title"
@@ -575,9 +656,9 @@ export default function HomeView() {
                     letterSpacing: "-0.03em",
                   }}
                 >
-                  Genuine 4x4 parts.
+                  Ford Ranger parts,
                   <br />
-                  Ready for the next trail.
+                  checked and ready.
                 </h1>{" "}
                 <p
                   className="hero-lede"
@@ -589,12 +670,12 @@ export default function HomeView() {
                     maxWidth: "500px",
                   }}
                 >
-                  Quality used parts for Hilux, LandCruiser, Patrol, Pajero and more. Checked, photographed and
-                  delivered.
+                  Lights, bull bars, engines, gearboxes and more for your Ranger. Quality used parts, checked,
+                  photographed and delivered.
                 </p>{" "}
                 <div style={{ marginTop: "clamp(16px, 2.6vh, 26px)", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <Link href="/shop" className="hero-btn hero-btn-primary">
-                    Shop parts
+                    Shop Ranger parts
                     <svg
                       width="18"
                       height="18"
@@ -639,7 +720,7 @@ export default function HomeView() {
                   }}
                 >
                   <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#f08c2e" }} />
-                  Can’t find it?
+                  Toyota Hilux specialists
                 </span>{" "}
                 <h1
                   className="hero-title"
@@ -652,9 +733,9 @@ export default function HomeView() {
                     letterSpacing: "-0.03em",
                   }}
                 >
-                  Tell us the part.
+                  Toyota Hilux parts,
                   <br />
-                  We’ll find it.
+                  tested and ready to fit.
                 </h1>{" "}
                 <p
                   className="hero-lede"
@@ -666,12 +747,12 @@ export default function HomeView() {
                     maxWidth: "500px",
                   }}
                 >
-                  Most of our stock isn’t online yet. Send the part name or a photo and we’ll reply with photos and a
-                  price.
+                  From headlights and turbos to diffs and suspension. Not online yet? Send us the part name or a photo
+                  and we’ll reply with photos and a price.
                 </p>{" "}
                 <div style={{ marginTop: "clamp(16px, 2.6vh, 26px)", display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                  <Link href="/request-part" className="hero-btn hero-btn-light">
-                    Request a part
+                  <Link href="/shop" className="hero-btn hero-btn-light">
+                    Shop Hilux parts
                     <svg
                       width="18"
                       height="18"
@@ -765,51 +846,6 @@ export default function HomeView() {
                   </Link>{" "}
                 </div>{" "}
               </div>{" "}
-              <div
-                className="glass hide-sm"
-                style={{
-                  position: "absolute",
-                  right: "32px",
-                  top: "64px",
-                  width: "280px",
-                  borderRadius: "24px",
-                  padding: "18px",
-                  color: "#ffffff",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontSize: "13px",
-                    color: "rgba(255,255,255,0.8)",
-                  }}
-                >
-                  <span>Just arrived</span>
-                  <span
-                    style={{
-                      padding: "3px 10px",
-                      borderRadius: "999px",
-                      background: "#3fa34d",
-                      color: "#1b1f24",
-                      fontWeight: "500",
-                    }}
-                  >
-                    New
-                  </span>
-                </div>{" "}
-                <div style={{ fontSize: "18px", fontWeight: "500" }}>LandCruiser 200 parts</div>{" "}
-                <div style={{ fontSize: "14px", color: "rgba(255,255,255,0.75)" }}>
-                  Body, lights, drivetrain available
-                </div>{" "}
-                <a href="#" style={{ color: "#ffffff", fontSize: "14px", fontWeight: "500" }}>
-                  View parts →
-                </a>{" "}
-              </div>{" "}
             </div>{" "}
             <div style={{ position: "relative", zIndex: "3", marginTop: "clamp(16px, 3vh, 48px)" }}>
               <div
@@ -824,6 +860,7 @@ export default function HomeView() {
                 }}
               >
                 <span
+                  className="hero-count"
                   style={{
                     fontSize: "14px",
                     fontWeight: "500",
@@ -971,6 +1008,15 @@ export default function HomeView() {
             </div>{" "}
             {v.isVehicle ? (
               <>
+                <div className="fq-row">
+                  <span>Most searched:</span>
+                  <button type="button" className={`fq-chip${v.isRanger ? " is-on" : ""}`} onClick={v.pickRanger}>
+                    Ford Ranger
+                  </button>
+                  <button type="button" className={`fq-chip${v.isHilux ? " is-on" : ""}`} onClick={v.pickHilux}>
+                    Toyota Hilux
+                  </button>
+                </div>{" "}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "stretch" }}>
                   <label
                     style={{
@@ -1364,6 +1410,7 @@ export default function HomeView() {
             ) : null}{" "}
           </form>{" "}
         </section>{" "}
+        <VehicleSpotlight />
         <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
           <div
             style={{

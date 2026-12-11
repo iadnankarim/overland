@@ -112,7 +112,23 @@ a:hover {
 }
 @media (max-width: 600px) {
   .site-logo img {
-    height: 80px;
+    height: 76px;
+  }
+  /* Phones: tighter header sides so logo + search/account/cart/menu all fit (390px wide and up). */
+  section[aria-label="Featured"] > div > header,
+  .page-hero > header {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 10px !important;
+  }
+  /* Slider row: drop the "01 / 03" counter so the dots and arrows fit. */
+  .hero-count {
+    display: none !important;
+  }
+}
+@media (max-width: 380px) {
+  .site-logo img {
+    height: 64px;
   }
 }
 
@@ -5766,4 +5782,166 @@ header:has(.hs.is-open) {
 }
 .tog {
   transition: background 0.2s;
+}
+
+/* Part finder: Ranger / Hilux quick picks. */
+.fq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #5b6470;
+}
+.fq-chip {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #c9ced6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b1f24;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.fq-chip:hover {
+  border-color: #2b6cc4;
+}
+.fq-chip.is-on {
+  background: #dbe7f7;
+  border-color: #2b6cc4;
+  color: #1b4f99;
+}
+.fq-chip:focus-visible {
+  outline: 2px solid #2b6cc4;
+  outline-offset: 2px;
+}
+
+/* Shop by vehicle (home): two big photo cards for Ranger and Hilux. */
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sv-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 480px;
+  padding: 32px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0f1216;
+  color: #ffffff;
+  text-decoration: none;
+}
+.sv-card:hover {
+  color: #ffffff;
+}
+.sv-card:focus-visible {
+  outline: 2px solid #2b6cc4;
+  outline-offset: 3px;
+}
+.sv-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.sv-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(8, 10, 14, 0.9) 0%, rgba(8, 10, 14, 0.6) 40%, rgba(8, 10, 14, 0) 72%);
+}
+.sv-card:hover img {
+  transform: scale(1.04);
+}
+.sv-tag {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sv-title {
+  margin: 0;
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.sv-text {
+  margin: 12px 0 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+}
+.sv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-chips li {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.sv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  margin-top: 22px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b1f24;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.sv-card:hover .sv-cta {
+  background: #f1f3f6;
+}
+@media (max-width: 800px) {
+  .sv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sv-card {
+    min-height: 400px;
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-card img {
+    transition: none;
+  }
+  .sv-card:hover img {
+    transform: none;
+  }
 }

@@ -16,11 +16,11 @@ import {
 import { cn } from "@/lib/utils";
 
 const MODELS: Record<string, string[]> = {
+  Ford: ["Ranger", "Everest"],
   Toyota: ["Hilux", "LandCruiser 70", "LandCruiser 200", "Prado", "Fortuner"],
   Nissan: ["Navara", "Patrol"],
   Mitsubishi: ["Triton", "Pajero"],
   Isuzu: ["D-Max", "MU-X"],
-  Ford: ["Ranger", "Everest"],
 };
 const YEARS = Array.from({ length: 15 }, (_, i) => String(2024 - i));
 

@@ -1,6 +1,6 @@
 "use client";
 
-// "Makes we stock" strip on the home page: the logo-cloud-3 marquee with the car makes we carry
+// "Makes we stock" strip on the home page (Ford and Toyota first, they are the specialty): the logo-cloud-3 marquee with the car makes we carry
 // parts for. Simple Icons has no mark for Isuzu, Land Rover or Mercedes-Benz, so those show their
 // name only.
 import type { SVGProps } from "react";
@@ -19,11 +19,11 @@ function makeIcon(slug: string, name: string) {
 }
 
 const MAKES: LogoCloudItem[] = [
+  { name: "Ford", Icon: makeIcon("ford", "Ford") },
   { name: "Toyota", Icon: makeIcon("toyota", "Toyota") },
   { name: "Nissan", Icon: makeIcon("nissan", "Nissan") },
   { name: "Mitsubishi", Icon: makeIcon("mitsubishi", "Mitsubishi") },
   { name: "Isuzu" },
-  { name: "Ford", Icon: makeIcon("ford", "Ford") },
   { name: "Mazda", Icon: makeIcon("mazda", "Mazda") },
   { name: "Land Rover" },
   { name: "Jeep", Icon: makeIcon("jeep", "Jeep") },
@@ -33,5 +33,5 @@ const MAKES: LogoCloudItem[] = [
 ];
 
 export default function MakesLogoCloud() {
-  return <LogoCloudBlock title="Parts for the 4x4 makes you drive" logos={MAKES} className="makes-band" />;
+  return <LogoCloudBlock title="Ford and Toyota specialists, with parts for the other 4x4 makes you drive" logos={MAKES} className="makes-band" />;
 }

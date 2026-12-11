@@ -14,16 +14,16 @@ import { DCLogic, useDC } from "@/proto/runtime";
 // · bullbar 15279986 · wheels 244553 · brakes 34277926; diffs and tyre reuse the category photos.
 const SHOP_PRODUCTS = [
   { img: "/assets/products/headlight.jpg", badge: "Checked", fits: "Hilux 2016–2020", title: "Headlight assembly, left side", ship: true, price: "$180", stock: 1 },
-  { img: "/assets/products/taillight.jpg", badge: "Checked", fits: "Hilux 2015–2020", title: "Tail light, right side", ship: true, price: "$95", stock: 2 },
+  { img: "/assets/products/taillight.jpg", badge: "Checked", fits: "Ranger 2012–2022", title: "Tail light, right side", ship: true, price: "$95", stock: 2 },
   { img: "/assets/products/mirror.jpg", badge: "Minor marks", fits: "Hilux 2018–2020", title: "Side mirror, power fold, right", ship: true, price: "$140", stock: 1 },
-  { img: "/assets/products/radiator.jpg", badge: "Checked", fits: "Hilux 2.8L diesel", title: "Radiator with fan shroud", ship: true, price: "$240", stock: 2 },
+  { img: "/assets/products/radiator.jpg", badge: "Checked", fits: "Ranger 3.2L diesel", title: "Radiator with fan shroud", ship: true, price: "$240", stock: 2 },
   { img: "/assets/products/engine.jpg", badge: "Tested", fits: "Hilux · Prado · Fortuner", title: "2.8L diesel engine (1GD)", ship: false, price: "$4,800", stock: 1 },
-  { img: "/assets/products/transfer.jpg", badge: "Tested", fits: "Hilux 2015–2020", title: "6-speed manual gearbox", ship: false, price: "$1,450", stock: 1 },
-  { img: "/assets/products/struts.jpg", badge: "Pair", fits: "Hilux 2015–2020", title: "Front coil-over struts", ship: true, price: "$520", stock: 3 },
+  { img: "/assets/products/transfer.jpg", badge: "Tested", fits: "Ranger 2.2L · 3.2L diesel", title: "6-speed manual gearbox", ship: false, price: "$1,450", stock: 1 },
+  { img: "/assets/products/struts.jpg", badge: "Pair", fits: "Ranger 2012–2022", title: "Front coil-over struts", ship: true, price: "$520", stock: 3 },
   { img: "/assets/products/bullbar.jpg", badge: "Checked", fits: "Hilux 2015–2020", title: "Steel bull bar with lights", ship: false, price: "$690", stock: 1 },
-  { img: "/assets/products/wheels.jpg", badge: "Set of 4", fits: "Hilux 2015–2022", title: '17" alloy wheels with tyres', ship: true, price: "$1,100", stock: 2 },
+  { img: "/assets/products/wheels.jpg", badge: "Set of 4", fits: "Ranger 2012–2022", title: '17" alloy wheels with tyres', ship: true, price: "$1,100", stock: 2 },
   { img: "/assets/categories/diffs.jpg", badge: "Checked", fits: "Hilux 2015–2020", title: "Rear diff assembly", ship: false, price: "$780", stock: 1 },
-  { img: "/assets/categories/wheels.jpg", badge: "Tested", fits: "Hilux · LandCruiser", title: "Off-road tyre, 265/70R17", ship: true, price: "$210", stock: 4 },
+  { img: "/assets/categories/wheels.jpg", badge: "Tested", fits: "Ranger · Hilux", title: "Off-road tyre, 265/70R17", ship: true, price: "$210", stock: 4 },
   { img: "/assets/products/brakes.jpg", badge: "Checked", fits: "Hilux 2015–2020", title: "Front brake disc and caliper", ship: true, price: "$320", stock: 2 },
 ];
 
@@ -402,7 +402,7 @@ export default function ShopPartsView() {
                 </form>{" "}
                 <div className="sp-popular">
                   <span>Popular:</span>
-                  {["Headlights", "Alloy wheels", "Bull bars", "Gearboxes", "Fog lights"].map((t) => (
+                  {["Ford Ranger", "Toyota Hilux", "Headlights", "Bull bars", "Gearboxes"].map((t) => (
                     <button key={t} type="button">
                       {t}
                     </button>

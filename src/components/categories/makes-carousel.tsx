@@ -13,11 +13,11 @@ import { MAKE_LOGO_PATHS } from "@/components/home/make-logo-paths";
 type Make = { name: string; slug: string; mark?: string; models: string[] };
 
 const MAKES: Make[] = [
+  { name: "Ford", slug: "ford", models: ["Ranger", "Everest"] },
   { name: "Toyota", slug: "toyota", models: ["Hilux", "LandCruiser 200", "LandCruiser 79", "Prado", "Fortuner"] },
   { name: "Nissan", slug: "nissan", models: ["Patrol Y61", "Patrol Y62", "Navara"] },
   { name: "Mitsubishi", slug: "mitsubishi", models: ["Pajero", "Triton", "Pajero Sport"] },
   { name: "Isuzu", slug: "isuzu", mark: "IZ", models: ["D-Max", "MU-X"] },
-  { name: "Ford", slug: "ford", models: ["Ranger", "Everest"] },
   { name: "Land Rover", slug: "landrover", mark: "LR", models: ["Defender", "Discovery"] },
 ];
 

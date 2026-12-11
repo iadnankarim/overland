@@ -11,13 +11,13 @@ type Product = { img: string; badge: string; desc: string; stock: number; price:
 // transfer 28721763 · struts 11532598 · bullbar 15279986 · radiator 34351909 · brakes 34277926.
 const PRODUCTS: Product[] = [
   { img: "/assets/products/headlight.jpg", badge: "Checked", desc: "Fits Toyota Hilux 2016–2020. Lens clear, mounts intact, tested before sale.", stock: 1, price: "$180", title: "Headlight assembly, left side" },
-  { img: "/assets/products/wheels.jpg", badge: "Set of 4", desc: "Fits LandCruiser 200 Series. Set of four with good tread, balanced and checked.", stock: 2, price: "$1,200", title: '18" alloy wheels with tyres' },
+  { img: "/assets/products/wheels.jpg", badge: "Set of 4", desc: "Fits Ford Ranger. Set of four with good tread, balanced and checked.", stock: 2, price: "$1,100", title: '17" alloy wheels with tyres' },
   { img: "/assets/products/engine.jpg", badge: "Tested", desc: "Fits Hilux, Prado and Fortuner. Compression tested, complete with turbo.", stock: 1, price: "$4,800", title: "2.8L diesel engine (1GD)" },
-  { img: "/assets/products/transfer.jpg", badge: "Checked", desc: "Fits Mitsubishi Pajero NX. Shifts cleanly in all ranges, fluid changed.", stock: 1, price: "$1,350", title: "Transfer case, automatic" },
-  { img: "/assets/products/struts.jpg", badge: "Pair", desc: "Fits LandCruiser 79 Series. Pair of front struts, springs and bushes checked.", stock: 3, price: "$520", title: "Front coil-over struts" },
+  { img: "/assets/products/transfer.jpg", badge: "Checked", desc: "Fits Ford Ranger 2.2L and 3.2L diesel. Shifts cleanly through all gears, fluid changed.", stock: 1, price: "$1,450", title: "6-speed manual gearbox" },
+  { img: "/assets/products/struts.jpg", badge: "Pair", desc: "Fits Ford Ranger. Pair of front struts, springs and bushes checked.", stock: 3, price: "$520", title: "Front coil-over struts" },
   { img: "/assets/products/bullbar.jpg", badge: "Checked", desc: "Fits Toyota Hilux 2015–2020. Steel bar with driving lights and mounting brackets.", stock: 1, price: "$690", title: "Steel bull bar with lights" },
-  { img: "/assets/products/radiator.jpg", badge: "Tested", desc: "Fits Toyota Hilux 2.8L diesel. Pressure tested, fan shroud included.", stock: 2, price: "$240", title: "Radiator with fan shroud" },
-  { img: "/assets/products/brakes.jpg", badge: "Checked", desc: "Fits LandCruiser 79 Series. Discs within spec, caliper pistons move freely.", stock: 1, price: "$320", title: "Front brake disc and caliper" },
+  { img: "/assets/products/radiator.jpg", badge: "Tested", desc: "Fits Ford Ranger 3.2L diesel. Pressure tested, fan shroud included.", stock: 2, price: "$240", title: "Radiator with fan shroud" },
+  { img: "/assets/products/brakes.jpg", badge: "Checked", desc: "Fits Toyota Hilux 2015–2020. Discs within spec, caliper pistons move freely.", stock: 1, price: "$320", title: "Front brake disc and caliper" },
 ];
 
 const roundBtn = {
