@@ -2,6 +2,7 @@
 // Generated from overland4x4-prototype/categories.html — same markup, styles and behaviour as the prototype.
 import Link from "next/link";
 import SiteLogo from "@/components/layout/SiteLogo";
+import Swipe from "@/components/ui/swipe";
 import SiteFooter from "@/components/layout/SiteFooter";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import HelpBand from "@/components/layout/HelpBand";
@@ -577,7 +578,7 @@ export default function CategoriesView() {
           </div>{" "}
         </section>{" "}
         <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "40px 24px 0" }}>
-          <div className="cc-grid">
+          <Swipe className="cc-grid" bleed width="76%" label="Category">
             {CATEGORY_CARDS.map((c, i) =>
               v["show" + i] ? (
                 <article key={c.name} className="cc-card">
@@ -607,7 +608,7 @@ export default function CategoriesView() {
                 </article>
               ) : null,
             )}
-          </div>{" "}
+          </Swipe>{" "}
         </section>{" "}
         <section className="area" aria-labelledby="area-title">
           <div className="area-head">

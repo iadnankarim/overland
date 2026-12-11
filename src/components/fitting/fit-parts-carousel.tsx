@@ -64,7 +64,7 @@ export default function FitPartsCarousel() {
       <Carousel opts={{ align: "start", slidesToScroll: "auto", containScroll: "trimSnaps" }} setApi={setApi}>
         <CarouselContent className="-ml-5">
           {PARTS.map((p) => (
-            <CarouselItem key={p.name} className="basis-full pl-5 min-[560px]:basis-1/2 min-[900px]:basis-1/3 min-[1100px]:basis-1/4">
+            <CarouselItem key={p.name} className="basis-[84%] pl-5 min-[560px]:basis-1/2 min-[900px]:basis-1/3 min-[1100px]:basis-1/4">
               <article className="pc-card">
                 <Link href="/categories/lights" className="pc-media" style={{ display: "block" }} tabIndex={-1} aria-hidden="true">
                   <img src={p.img} alt="" loading="lazy" decoding="async" draggable={false} />

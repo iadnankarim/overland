@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { Check, Heart, MapPin, Truck } from "lucide-react";
 import { SortSelect } from "@/components/shop/shop-controls";
+import Swipe from "@/components/ui/swipe";
 
 const TYPES = ["All lights", "Headlights", "Tail lights", "Fog lights", "Indicators", "Light bars", "Driving lights"];
 
@@ -130,14 +131,14 @@ export default function LightsListing({ v }) {
 
       <section className="lt-wrap lt-guide" aria-labelledby="lt-guide">
         <h2 id="lt-guide">Before you buy a light</h2>
-        <ul>
+        <Swipe as="ul" bleed width="78%" label="Tip">
           {GUIDE.map((tip) => (
             <li key={tip.title}>
               <h3>{tip.title}</h3>
               <p>{tip.text}</p>
             </li>
           ))}
-        </ul>
+        </Swipe>
       </section>
     </>
   );

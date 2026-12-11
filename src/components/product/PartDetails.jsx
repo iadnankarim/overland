@@ -4,6 +4,7 @@
 // Price, stock, delivery time and photos are sample values. Reviews stay empty until there are real
 // ones: add them to REVIEWS as { name, city, date, stars, title, text }.
 import Link from "next/link";
+import Swipe from "@/components/ui/swipe";
 import { Check, ChevronLeft, ChevronRight, Heart, ShoppingCart, Star, X } from "lucide-react";
 
 const PHOTOS = [
@@ -265,7 +266,7 @@ export default function PartDetails({ v }) {
 
         <section className="pd-more" aria-labelledby="pd-more">
           <h2 id="pd-more">More from this 2018 Hilux</h2>
-          <div className="lt-grid">
+          <Swipe className="lt-grid" bleed width="72%" label="Part">
             {MORE.map((part) => (
               <article key={part.title} className="pc-card sp-card">
                 <Link href="/part-details" className="pc-media" tabIndex={-1} aria-hidden="true">
@@ -290,7 +291,7 @@ export default function PartDetails({ v }) {
                 </div>
               </article>
             ))}
-          </div>
+          </Swipe>
         </section>
       </div>
     </>

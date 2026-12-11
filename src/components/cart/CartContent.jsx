@@ -2,6 +2,7 @@
 // Cart items, delivery choice, order summary and suggestions. Cart state lives in CartView (passed as `v`).
 // All prices, the delivery time and the discount are sample values.
 import Link from "next/link";
+import Swipe from "@/components/ui/swipe";
 import { ArrowLeft, Check, Lock, Minus, Plus, ShieldCheck } from "lucide-react";
 
 const ITEMS = [
@@ -196,7 +197,7 @@ export default function CartContent({ v }) {
 
       <section className="ct-wrap ct-extras" aria-labelledby="ct-extras">
         <h2 id="ct-extras">You might also need</h2>
-        <ul>
+        <Swipe as="ul" bleed width="80%" label="Part">
           {EXTRAS.map((part) => (
             <li key={part.name}>
               <Link href="/part-details">
@@ -209,7 +210,7 @@ export default function CartContent({ v }) {
               </Link>
             </li>
           ))}
-        </ul>
+        </Swipe>
       </section>
     </>
   );

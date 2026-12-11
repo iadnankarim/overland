@@ -6603,6 +6603,100 @@ html {
   .cta-grid.swipe {
     padding-top: 56px;
   }
+  /* Page heroes (Shop, Categories): the text block and search box may shrink to the screen width instead
+     of being held open by the search input. */
+  .page-hero [style*="520px"],
+  .page-hero form {
+    min-width: 0 !important;
+  }
+  .page-hero form input {
+    min-width: 0 !important;
+  }
+  /* Categories page: the big category cards. */
+  .cc-grid.swipe .cc-card {
+    min-height: 0;
+  }
+  /* Lights: each tip is its own card in the row (on desktop they share one bordered box). */
+  .lt-guide ul.swipe {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .lt-guide ul.swipe li {
+    border: 1px solid #e4e7ec;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 20px;
+  }
+  .lt-guide li + li {
+    border-left: 1px solid #e4e7ec;
+  }
+  /* Part details and lights: cards in a row keep one height. */
+  .lt-grid.swipe {
+    align-items: stretch;
+  }
+  /* Cart: the "you might also need" cards are one per slide. */
+  .ct-extras ul.swipe li {
+    display: flex;
+  }
+  .ct-extras ul.swipe li a {
+    width: 100%;
+  }
+  /* Shop and Lights: product cards in two compact columns (a carousel would hide the stock). */
+  .pgrid:not(.list),
+  .lt-grid:not(.swipe) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .pgrid:not(.list) .pc-card,
+  .lt-grid:not(.swipe) .pc-card {
+    gap: 10px;
+    padding: 6px 6px 10px;
+    border-radius: 16px;
+  }
+  .pgrid:not(.list) .pc-media,
+  .lt-grid:not(.swipe) .pc-media {
+    border-radius: 11px;
+  }
+  .pgrid:not(.list) .pc-badge,
+  .lt-grid:not(.swipe) .pc-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+  }
+  .pgrid:not(.list) .pc-heart,
+  .lt-grid:not(.swipe) .pc-heart {
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  .pgrid:not(.list) .pc-title,
+  .lt-grid:not(.swipe) .pc-title {
+    font-size: 14px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .pgrid:not(.list) .pc-foot,
+  .lt-grid:not(.swipe) .pc-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .pgrid:not(.list) .pc-price strong,
+  .lt-grid:not(.swipe) .pc-price strong {
+    font-size: 17px;
+  }
+  .pgrid:not(.list) .pc-btn,
+  .lt-grid:not(.swipe) .pc-btn {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
   /* Trust strip: a 2 x 2 block instead of four tall rows. */
   .trust-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
