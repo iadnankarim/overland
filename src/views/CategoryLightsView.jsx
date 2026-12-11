@@ -80,7 +80,7 @@ export default function CategoryLightsView() {
           >
             <img
               className="lt-hero-img"
-              src="/assets/lights/hero.jpg"
+              src="/assets/pages/lights.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -96,7 +96,7 @@ export default function CategoryLightsView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.2) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.2) 100%)",
               }}
             />{" "}
             <header

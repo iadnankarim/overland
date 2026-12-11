@@ -127,7 +127,7 @@ export default function CategoriesView() {
             }}
           >
             <img
-              src="/assets/hero-forest.svg"
+              src="/assets/pages/categories.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -135,8 +135,8 @@ export default function CategoriesView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "60% 60%",
-                opacity: "0.5",
+                objectPosition: "50% 50%",
+                opacity: "0.85",
               }}
             />{" "}
             <div
@@ -144,7 +144,7 @@ export default function CategoriesView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.9) 0%, rgba(8,10,14,0.6) 50%, rgba(8,10,14,0.3) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.9) 0%, rgba(8,10,14,0.6) 50%, rgba(8,10,14,0.3) 100%)",
               }}
             />{" "}
             <header

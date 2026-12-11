@@ -93,7 +93,7 @@ export default function CartView() {
             }}
           >
             <img
-              src="/assets/hero-mountain.svg"
+              src="/assets/cta/parts.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -101,8 +101,8 @@ export default function CartView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "70% 70%",
-                opacity: "0.4",
+                objectPosition: "50% 60%",
+                opacity: "0.55",
               }}
             />{" "}
             <div
@@ -110,7 +110,7 @@ export default function CartView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.65) 60%, rgba(8,10,14,0.4) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.65) 60%, rgba(8,10,14,0.4) 100%)",
               }}
             />{" "}
             <header

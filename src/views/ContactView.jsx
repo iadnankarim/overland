@@ -82,7 +82,7 @@ export default function ContactView() {
             }}
           >
             <img
-              src="/assets/hero-desert.svg"
+              src="/assets/pages/contact.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -90,8 +90,8 @@ export default function ContactView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "70% 60%",
-                opacity: "0.55",
+                objectPosition: "60% 50%",
+                opacity: "1",
               }}
             />{" "}
             <div
@@ -99,7 +99,7 @@ export default function ContactView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.25) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.25) 100%)",
               }}
             />{" "}
             <header

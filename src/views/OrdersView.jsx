@@ -62,7 +62,7 @@ export default function OrdersView() {
             }}
           >
             <img
-              src="/assets/hero-forest.svg"
+              src="/assets/cta/sunset.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -70,8 +70,8 @@ export default function OrdersView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "70% 70%",
-                opacity: "0.4",
+                objectPosition: "50% 62%",
+                opacity: "0.6",
               }}
             />{" "}
             <div
@@ -79,7 +79,7 @@ export default function OrdersView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.65) 60%, rgba(8,10,14,0.4) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.65) 60%, rgba(8,10,14,0.4) 100%)",
               }}
             />{" "}
             <header

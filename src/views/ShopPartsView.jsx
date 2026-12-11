@@ -88,7 +88,7 @@ export default function ShopPartsView() {
             }}
           >
             <img
-              src="/assets/hero-mountain.svg"
+              src="/assets/pages/shop.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -96,8 +96,8 @@ export default function ShopPartsView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "60% 70%",
-                opacity: "0.55",
+                objectPosition: "50% 55%",
+                opacity: "1",
               }}
             />{" "}
             <div
@@ -105,7 +105,7 @@ export default function ShopPartsView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.9) 0%, rgba(8,10,14,0.6) 50%, rgba(8,10,14,0.3) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.9) 0%, rgba(8,10,14,0.6) 50%, rgba(8,10,14,0.3) 100%)",
               }}
             />{" "}
             <header

@@ -7,8 +7,8 @@ import AuthShell, { Field, GoogleButton, Heading, PasswordField } from "./AuthSh
 export default function LoginForm({ v }) {
   return (
     <AuthShell
-      image="/assets/cta/desert.jpg"
-      imagePosition="45% 60%"
+      image="/assets/auth/ranger.jpg"
+      imagePosition="42% 55%"
       title="Your 4x4, your garage."
       text="Log in to pick up where you left off."
       points={["Parts matched to your saved vehicles", "Track orders and delivery", "Faster checkout next time"]}

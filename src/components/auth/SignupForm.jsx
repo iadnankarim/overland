@@ -8,8 +8,8 @@ const MAKES = ["Toyota", "Nissan", "Mitsubishi", "Isuzu", "Ford"];
 export default function SignupForm({ v }) {
   return (
     <AuthShell
-      image="/assets/cta/sunset.jpg"
-      imagePosition="50% 65%"
+      image="/assets/auth/hilux.jpg"
+      imagePosition="55% 72%"
       title="Join the OverLand4x4 crew."
       text="Create a free account in a minute."
       points={["Save your 4x4s in My Garage", "See only parts that fit", "Get alerts for new stock"]}

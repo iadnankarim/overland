@@ -47,7 +47,7 @@ export default function FittingView() {
             }}
           >
             <img
-              src="/assets/hero-forest.svg"
+              src="/assets/pages/fitting.jpg"
               alt=""
               style={{
                 position: "absolute",
@@ -55,8 +55,8 @@ export default function FittingView() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "70% 60%",
-                opacity: "0.55",
+                objectPosition: "50% 50%",
+                opacity: "0.9",
               }}
             />{" "}
             <div
@@ -64,7 +64,7 @@ export default function FittingView() {
                 position: "absolute",
                 inset: "0",
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.2) 100%)",
+                  "linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 30%), linear-gradient(90deg, rgba(8,10,14,0.92) 0%, rgba(8,10,14,0.6) 55%, rgba(8,10,14,0.2) 100%)",
               }}
             />{" "}
             <header
