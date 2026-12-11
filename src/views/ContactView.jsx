@@ -355,7 +355,7 @@ export default function ContactView() {
                     maxWidth: "520px",
                   }}
                 >
-                  Need a part or have a question about fitting at our workshop? Call, send a message or drop by the yard.
+                  Need a recycled part for your Ranger or Hilux, or have a question about fitting? Call, send a message or drop by the yard.
                 </p>{" "}
               </div>{" "}
             </div>{" "}

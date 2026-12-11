@@ -328,7 +328,7 @@ export default function FittingView() {
                     maxWidth: "540px",
                   }}
                 >
-                  Buy the part from us, bring your 4x4 to the yard, and our workshop fits it. No booking needed.
+                  Buy a recycled or quality used part from us, bring your Ranger, Hilux or other 4x4 to the yard, and our workshop fits it. No booking needed.
                 </p>{" "}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "6px" }}>
                   <Link

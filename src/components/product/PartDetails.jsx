@@ -158,7 +158,7 @@ export default function PartDetails({ v }) {
               <div className="pd-about">
                 <div>
                   <p>
-                    Genuine left-hand headlight assembly removed from a 2018 Toyota Hilux SR5 in our yard. The lens is clear
+                    Recycled genuine left-hand headlight assembly removed from a 2018 Toyota Hilux SR5 in our yard. The lens is clear
                     with no cracks or fogging, and every mounting tab is intact.
                   </p>
                   <p>

@@ -338,8 +338,8 @@ export default function RequestPartView() {
                   maxWidth: "600px",
                 }}
               >
-                Most of our stock is still on vehicles in the yard. Tell us what you need and we’ll reply with photos
-                and a price.
+                Most of our recycled parts are still on vehicles in the yard. Tell us what you need and we’ll reply with
+                photos and a price.
               </p>{" "}
             </div>{" "}
           </div>{" "}

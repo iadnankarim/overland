@@ -373,7 +373,7 @@ export default function CategoriesView() {
                     maxWidth: "520px",
                   }}
                 >
-                  Browse by category, by area of the vehicle, or by make and model.
+                  Recycled and quality used parts, sorted by category, area of the vehicle, or make and model.
                 </p>{" "}
                 <form
                   role="search"
