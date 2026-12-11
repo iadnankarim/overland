@@ -5708,6 +5708,8 @@ header:has(.hs.is-open) {
   resize: vertical;
 }
 .qcard {
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long email address wraps instead of widening the page on small phones */
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -6154,16 +6156,20 @@ html {
   gap: 16px;
   height: 66px;
   padding: 0 10px 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
-  /* Dark frosted glass. Opaque enough that the photo or text behind never fights with the links, soft enough
-     to still read as glass. One flat layer: links sit directly on the bar, no pill inside the pill. */
-  background: rgba(14, 18, 24, 0.86);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  backdrop-filter: blur(24px) saturate(150%);
+  /* Real frosted glass: translucent with a heavy blur, so the page behind shows as soft colour, never as
+     readable text. A light top sheen and a bright edge make it read as glass; the dark tint keeps the white
+     links readable over light sections too. One flat layer, no pill inside the pill. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%),
+    rgba(14, 18, 24, 0.55);
+  -webkit-backdrop-filter: blur(36px) saturate(170%);
+  backdrop-filter: blur(36px) saturate(170%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 12px 32px -14px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 36px -14px rgba(0, 0, 0, 0.5);
 }
 .sh-logo {
   flex: none;
@@ -6186,11 +6192,12 @@ html {
   height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(8, 10, 14, 0.45);
   transition:
     background 0.2s,
     color 0.2s;
@@ -6203,6 +6210,7 @@ html {
 .sh-link.is-active:hover {
   background: #ffffff;
   color: #1b1f24;
+  text-shadow: none;
 }
 .sh-link:focus-visible {
   outline: 2px solid #ffffff;

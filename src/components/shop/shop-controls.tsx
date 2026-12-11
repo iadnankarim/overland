@@ -138,13 +138,13 @@ export function ShopPagination() {
   const pill = "h-11 rounded-full text-[15px] font-medium no-underline text-[#1b1f24] hover:text-[#1b1f24]";
   return (
     <Pagination className="mt-6">
-      <PaginationContent className="gap-1.5 rounded-full bg-white p-1.5 shadow-[0_10px_30px_-18px_rgba(15,18,22,0.35)]">
+      <PaginationContent className="max-w-full flex-wrap justify-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_10px_30px_-18px_rgba(15,18,22,0.35)] max-sm:rounded-3xl">
         <PaginationItem>
           <PaginationPrevious
             href="#"
             onClick={go(page - 1)}
             aria-disabled={page === 1}
-            className={cn(pill, "px-4 hover:bg-[#f1f3f6]", page === 1 && "pointer-events-none opacity-40")}
+            className={cn(pill, "px-4 hover:bg-[#f1f3f6] max-sm:px-3 max-sm:[&>span]:hidden", page === 1 && "pointer-events-none opacity-40")}
           />
         </PaginationItem>
         {pages.map((p, i) => (
@@ -171,7 +171,7 @@ export function ShopPagination() {
             href="#"
             onClick={go(page + 1)}
             aria-disabled={page === PAGE_COUNT}
-            className={cn(pill, "px-4 hover:bg-[#f1f3f6]", page === PAGE_COUNT && "pointer-events-none opacity-40")}
+            className={cn(pill, "px-4 hover:bg-[#f1f3f6] max-sm:px-3 max-sm:[&>span]:hidden", page === PAGE_COUNT && "pointer-events-none opacity-40")}
           />
         </PaginationItem>
       </PaginationContent>
