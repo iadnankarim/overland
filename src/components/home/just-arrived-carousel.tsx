@@ -125,7 +125,7 @@ export default function JustArrivedCarousel() {
       <div style={{ overflow: "hidden", margin: "0 -8px", padding: "8px 8px 32px" }}>
         <CarouselContent className="-ml-5" viewportClassName="overflow-visible">
           {PRODUCTS.map((p) => (
-            <CarouselItem key={p.title} className="basis-full pl-5 min-[560px]:basis-1/2 min-[900px]:basis-1/3 min-[1100px]:basis-1/4">
+            <CarouselItem key={p.title} className="basis-[84%] pl-5 min-[560px]:basis-1/2 min-[900px]:basis-1/3 min-[1100px]:basis-1/4">
               <article className="pc-card">
                 <div className="pc-media">
                   <img src={p.img} alt="" loading="lazy" decoding="async" draggable={false} />

@@ -6513,3 +6513,113 @@ html {
     animation: none;
   }
 }
+
+/* Phone carousels (components/ui/swipe.tsx): up to 700px a card grid becomes a swipeable row with dots.
+   Larger screens keep the normal grid. */
+.swipe-dots {
+  display: none;
+}
+@media (max-width: 700px) {
+  .swipe {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-bleed {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+  .swipe > * {
+    flex: 0 0 var(--swipe-w, 84%) !important;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .swipe-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #c4cad3;
+    cursor: pointer;
+    transition:
+      width 0.25s ease,
+      background 0.25s ease;
+  }
+  .swipe-dot.is-on {
+    width: 22px;
+    background: #1b1f24;
+  }
+  .swipe-dot:focus-visible {
+    outline: 2px solid #2b6cc4;
+    outline-offset: 2px;
+  }
+
+  /* Home: promo banners. The two small cards join the large one in a single row (large first), and the
+     scroll-in animation is switched off because the row scrolls sideways. */
+  .promo.swipe {
+    padding-top: 56px;
+  }
+  .promo.swipe .promo-left {
+    display: contents;
+  }
+  .promo.swipe .promo-card {
+    transform: none !important;
+    opacity: 1 !important;
+    min-height: 330px;
+  }
+  .promo.swipe .promo-card.is-large {
+    order: -1;
+    min-height: 380px;
+    padding: 28px;
+  }
+  .promo.swipe .promo-card.is-small {
+    padding: 24px;
+  }
+  .promo.swipe .promo-text {
+    max-width: 58%;
+  }
+  .promo.swipe .promo-card.is-large .promo-text {
+    max-width: 100%;
+  }
+  /* The CTA cards and steps sit in sections with their own padding. */
+  .cta-grid.swipe {
+    padding-top: 56px;
+  }
+  /* Trust strip: a 2 x 2 block instead of four tall rows. */
+  .trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+  .trust-item + .trust-item {
+    border-top: 0;
+  }
+  .trust-item:nth-child(even) {
+    border-left: 1px solid #edf0f4;
+  }
+  .trust-item:nth-child(n + 3) {
+    border-top: 1px solid #edf0f4;
+  }
+}

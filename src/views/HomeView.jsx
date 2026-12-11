@@ -7,6 +7,7 @@ import SiteLogo from "@/components/layout/SiteLogo";
 import SiteFooter from "@/components/layout/SiteFooter";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import HelpBand from "@/components/layout/HelpBand";
+import Swipe, { SwipeDots } from "@/components/ui/swipe";
 import JustArrivedCarousel from "@/components/home/just-arrived-carousel";
 import MakesLogoCloud from "@/components/home/makes-logo-cloud";
 import { DCLogic, useDC, dcBool } from "@/proto/runtime";
@@ -267,7 +268,7 @@ function PromoBanners() {
 
   return (
     <div className="promo-outer">
-      <section ref={ref} aria-label="Offers" className="promo">
+      <section ref={ref} aria-label="Offers" className="promo swipe">
         <div className="promo-left">
           {PROMO_SMALL.map((p) => (
             <motion.div
@@ -304,6 +305,7 @@ function PromoBanners() {
           </Link>
         </motion.div>
       </section>
+      <SwipeDots target={ref} label="Offer" />
     </div>
   );
 }
@@ -362,7 +364,7 @@ function VehicleSpotlight() {
           Ford Ranger and Toyota Hilux specialists
         </h2>
       </div>
-      <div className="sv-grid">
+      <Swipe className="sv-grid" bleed width="88%" label="Vehicle">
         {SPOTLIGHT.map((c) => (
           <Link key={c.title} href="/shop" className="sv-card" aria-label={`${c.cta}`}>
             <img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
@@ -380,7 +382,7 @@ function VehicleSpotlight() {
             </span>
           </Link>
         ))}
-      </div>
+      </Swipe>
     </section>
   );
 }
@@ -453,7 +455,7 @@ function RecycledSection() {
           </Link>
         </div>
       </div>
-      <ul className="rc-grid">
+      <Swipe as="ul" className="rc-grid" bleed width="80%" label="Reason">
         {RECYCLED_POINTS.map((pt) => (
           <li key={pt.title} className="rc-card">
             <span className="rc-icon">
@@ -475,7 +477,7 @@ function RecycledSection() {
             <p>{pt.text}</p>
           </li>
         ))}
-      </ul>
+      </Swipe>
     </section>
   );
 }
@@ -1560,7 +1562,7 @@ export default function HomeView() {
               All categories
             </Link>{" "}
           </div>{" "}
-          <div className="cat-grid">
+          <Swipe className="cat-grid" bleed width="44%" label="Category">
             {CATEGORIES.map((c) => (
               <Link key={c.name} href={c.href} className="cat-card">
                 <div className="cat-media">
@@ -1592,7 +1594,7 @@ export default function HomeView() {
                 </div>
               </Link>
             ))}
-          </div>{" "}
+          </Swipe>{" "}
         </section>{" "}
         <PromoBanners />
         <MakesLogoCloud />
@@ -1602,7 +1604,7 @@ export default function HomeView() {
         <RecycledSection />
         {/* CTA cards (promo style): tinted card, photo on the right fading into the tint.
             Photos from Pexels: yard 35503906 · workshop 8478259. */}
-        <section className="cta-grid" aria-label="Help finding and fitting parts">
+        <Swipe as="section" className="cta-grid" width="90%" label="Offer" aria-label="Help finding and fitting parts">
           <div className="cta-card" style={{ background: "#eef1f4" }}>
             <img className="cta-img" src="/assets/cta/yard.jpg" alt="" loading="lazy" decoding="async" />
             <div className="cta-text">
@@ -1653,7 +1655,7 @@ export default function HomeView() {
               </Link>
             </div>
           </div>
-        </section>{" "}
+        </Swipe>{" "}
         <section className="steps" aria-labelledby="steps-title">
           <div className="steps-head">
             <div>
@@ -1664,7 +1666,7 @@ export default function HomeView() {
             </div>
             <p className="steps-sub">From finding the part to fitting it, one team at the yard handles it all.</p>
           </div>
-          <ol className="steps-list">
+          <Swipe as="ol" className="steps-list" bleed width="82%" label="Step">
             {[
               {
                 n: "01",
@@ -1714,7 +1716,7 @@ export default function HomeView() {
                 <p className="step-text">{step.text}</p>
               </li>
             ))}
-          </ol>
+          </Swipe>
         </section>{" "}
         {/* Photo from Pexels (19311694): Land Cruiser in the desert. */}
         <HelpBand image="/assets/cta/desert.jpg" />{" "}
