@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import ProtoBehaviors from "@/proto/ProtoBehaviors";
+import StickyHeader from "@/components/layout/StickyHeader";
 
 // Design font (prototype: Roboto 400 / 500 / 700). Used by the body rule in globals.css.
 const roboto = Roboto({
@@ -28,6 +29,7 @@ export default function RootLayout({
     <html lang="en" className={roboto.variable}>
       <body>
         <ProtoBehaviors />
+        <StickyHeader />
         {children}
       </body>
     </html>

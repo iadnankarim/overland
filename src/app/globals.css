@@ -6107,3 +6107,333 @@ header:has(.hs.is-open) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Sticky header (components/layout/StickyHeader.jsx): compact floating bar that appears after the page
+   header scrolls away. Hidden (and not focusable) until then. */
+html {
+  scroll-padding-top: 96px; /* in-page links land below the sticky bar */
+}
+.sh {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 60;
+  width: min(calc(100% - 24px), var(--page-max));
+  transform: translate(-50%, -160%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.32s ease,
+    opacity 0.25s ease,
+    visibility 0s linear 0.32s;
+}
+.sh.is-on {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.32s ease,
+    opacity 0.25s ease,
+    visibility 0s;
+}
+.sh-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+  padding: 0 10px 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(13, 17, 23, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px -12px rgba(8, 10, 14, 0.55);
+}
+.sh-logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.sh-logo img {
+  display: block;
+  height: 52px;
+  width: auto;
+}
+.sh-nav {
+  display: flex;
+  gap: 2px;
+  margin: 0 auto;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.sh-link {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sh-link:hover {
+  color: #ffffff;
+}
+.sh-link.is-active,
+.sh-link.is-active:hover {
+  background: #ffffff;
+  color: #1b1f24;
+}
+.sh-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+.sh-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sh-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+.sh .hs-trigger {
+  width: 44px;
+  height: 44px;
+}
+.sh .hs-box {
+  height: 44px;
+}
+.sh .menu-btn {
+  display: none;
+}
+@media (max-width: 960px) {
+  .sh-nav {
+    display: none;
+  }
+  .sh .menu-btn {
+    display: flex;
+  }
+  .sh-actions {
+    margin-left: auto;
+  }
+  .sh-bar {
+    gap: 10px;
+    height: 64px;
+    padding: 0 8px 0 14px;
+  }
+  .sh-logo img {
+    height: 46px;
+  }
+  /* Phones: tuck the bar away while scrolling down, bring it back on scroll up. */
+  .sh.is-on.is-away {
+    transform: translate(-50%, -160%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.32s ease,
+      opacity 0.25s ease,
+      visibility 0s linear 0.32s;
+  }
+}
+@media (max-width: 560px) {
+  /* Search opens over the whole bar instead of off the left edge of the screen. */
+  .sh .hs {
+    position: static;
+  }
+  .sh .hs-box {
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    width: auto;
+    transform: translateY(-50%);
+  }
+  .sh .hs-drop {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  /* Same fix for the search in the page headers. */
+  header:has(> .site-logo) .hs {
+    position: static;
+  }
+  header:has(> .site-logo) .hs-box {
+    left: 16px;
+    right: 16px;
+    top: 50%;
+    width: auto;
+    transform: translateY(-50%);
+  }
+  header:has(> .site-logo) .hs-drop {
+    top: calc(50% + 34px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
+@media (max-width: 400px) {
+  .sh-bar {
+    height: 60px;
+    gap: 6px;
+    padding: 0 6px 0 12px;
+  }
+  .sh-logo img {
+    height: 42px;
+  }
+  .sh-actions {
+    gap: 6px;
+  }
+  .sh-btn,
+  .sh .hs-trigger {
+    width: 40px;
+    height: 40px;
+  }
+  .sh .hs-box {
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh,
+  .sh.is-on,
+  .sh.is-on.is-away {
+    transition: none;
+  }
+}
+
+/* Full-screen mobile menu, opened by any hamburger button. */
+.sm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 28px;
+  overflow-y: auto;
+  background: radial-gradient(120% 80% at 80% 0%, #1b2430 0%, #0b0e12 60%);
+  color: #ffffff;
+  animation: sm-in 0.22s ease;
+}
+@keyframes sm-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.sm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sm-logo img {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+.sm-close {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+.sm-links {
+  display: flex;
+  flex-direction: column;
+  margin: 28px 0 0;
+}
+.sm-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  text-decoration: none;
+}
+.sm-link:hover {
+  color: #ffffff;
+}
+.sm-link.is-active {
+  color: #ffffff;
+}
+.sm-link.is-active::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #3fa34d;
+}
+.sm-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.sm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.sm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.sm-btn-light {
+  background: #ffffff;
+  color: #1b1f24;
+}
+.sm-btn-light:hover {
+  color: #1b1f24;
+}
+.sm-btn-glass {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.sm-btn-glass:hover {
+  color: #ffffff;
+}
+.sm-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm {
+    animation: none;
+  }
+}
