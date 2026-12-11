@@ -304,7 +304,7 @@ export default function CategoryLightsView() {
                     maxWidth: "540px",
                   }}
                 >
-                  Headlights, tail lights, fog lights and more. Genuine parts from 4x4s in our yard, plus driving lights
+                  Headlights, tail lights, fog lights and more. Recycled genuine parts from 4x4s in our yard, plus driving lights
                   and light bars.
                 </p>{" "}
               </div>{" "}

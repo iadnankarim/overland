@@ -16,7 +16,7 @@ const PHOTOS = [
 const TABS = ["Description", "Specifications", "Fitment", "Delivery & warranty"];
 const FACTS = [
   ["Side", "Left (driver view)"],
-  ["Condition", "Used, checked and tested"],
+  ["Condition", "Recycled, checked and tested"],
   ["Brand", "Genuine Toyota"],
   ["Warranty", "Included"],
   ["Ships in", "3–5 working days"],
@@ -25,7 +25,7 @@ const SPECS = [
   ["Stock number", "OL-4821"],
   ["Side", "Left"],
   ["Brand", "Genuine Toyota"],
-  ["Condition", "Used · Checked"],
+  ["Condition", "Recycled · Checked"],
   ["Taken from", "2018 Hilux SR5"],
   ["Model code", "Hilux N80"],
 ];

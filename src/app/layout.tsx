@@ -13,7 +13,8 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: "OverLand4x4",
-  description: "4x4 wreckers and used parts: find parts that fit, sell your 4x4, and book on-site fitting.",
+  description:
+    "Recycled and quality used 4x4 parts, with Ford Ranger and Toyota Hilux specialists. Find parts that fit, sell your 4x4, and book on-site fitting.",
   icons: { icon: "/assets/overland-logo.png" },
 };
 

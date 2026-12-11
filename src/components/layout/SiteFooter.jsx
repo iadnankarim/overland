@@ -28,7 +28,8 @@ export default function SiteFooter({ marginTop = 112 }) {
         <div className="ft-brand">
           <img src="/assets/overland-logo.png" alt="OverLand 4x4" className="ft-logo" />
           <p className="ft-about">
-            Used 4x4 parts, wreckers and on-site fitting. Every part is checked before it’s sold.
+            Recycled and quality used 4x4 parts, with Ford Ranger and Toyota Hilux specialists on site. Every part is
+            checked before it’s sold.
           </p>
           <ul className="ft-contact">
             <li>

@@ -147,8 +147,8 @@ class HomeLogic extends DCLogic {
 // Trust strip under the part finder (icon paths are 24×24, stroke-based).
 const TRUST_ITEMS = [
   {
-    title: "Checked before sale",
-    sub: "[X]-day warranty",
+    title: "Recycled & quality used",
+    sub: "Checked · [X]-day warranty",
     icon: (
       <>
         <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
@@ -385,6 +385,101 @@ function VehicleSpotlight() {
   );
 }
 
+// "Why recycled" section: what recycled / quality used means here, in four plain points. Photo is
+// the parts bench from /assets/cta/parts.jpg (Pexels, free licence).
+const RECYCLED_POINTS = [
+  {
+    title: "Original manufacturer parts",
+    text: "Taken from Rangers, Hiluxes and other 4x4s, so you get the same part the vehicle left the factory with.",
+    icon: (
+      <>
+        <circle cx="12" cy="9" r="5" />
+        <path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5" />
+      </>
+    ),
+  },
+  {
+    title: "Checked before sale",
+    text: "Each part is inspected, and tested where it can be, then listed with real photos of the exact part.",
+    icon: (
+      <>
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4h6v3H9zM9.5 14l2 2 3.5-4" />
+      </>
+    ),
+  },
+  {
+    title: "Costs less than new",
+    text: "A recycled part costs less than a new one, so repairs and upgrades stay affordable.",
+    icon: (
+      <>
+        <path d="M20 12l-8 8-9-9V4h7z" />
+        <circle cx="8" cy="8" r="1.5" />
+      </>
+    ),
+  },
+  {
+    title: "Better for the planet",
+    text: "Reusing a good part keeps it out of landfill and avoids making a new one.",
+    icon: (
+      <>
+        <path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5" />
+        <path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" />
+      </>
+    ),
+  },
+];
+
+function RecycledSection() {
+  return (
+    <section className="rc" aria-labelledby="rc-title">
+      <div className="rc-hero">
+        <img src="/assets/cta/parts.jpg" alt="" loading="lazy" decoding="async" />
+        <div className="rc-hero-text">
+          <span className="rc-eyebrow">
+            <i aria-hidden="true" />
+            Recycled &amp; quality used
+          </span>
+          <h2 id="rc-title" className="rc-title">
+            Quality used parts, given a second life
+          </h2>
+          <p className="rc-lede">
+            Every part comes from a 4x4 we’ve dismantled at our yard. We check it, photograph it and sell it for less
+            than new.
+          </p>
+          <Link href="/shop" className="rc-btn">
+            Browse recycled parts
+            <PromoArrow />
+          </Link>
+        </div>
+      </div>
+      <ul className="rc-grid">
+        {RECYCLED_POINTS.map((pt) => (
+          <li key={pt.title} className="rc-card">
+            <span className="rc-icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {pt.icon}
+              </svg>
+            </span>
+            <h3>{pt.title}</h3>
+            <p>{pt.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function HomeView() {
   const v = useDC(HomeLogic);
   return (
@@ -450,6 +545,7 @@ export default function HomeView() {
               />
             </div>{" "}
             <div
+              className="hero-scrim"
               style={{
                 position: "absolute",
                 inset: "0",
@@ -643,7 +739,7 @@ export default function HomeView() {
                   }}
                 >
                   <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#3fa34d" }} />
-                  Ford Ranger specialists
+                  Recycled · Ford Ranger specialists
                 </span>{" "}
                 <h1
                   className="hero-title"
@@ -670,8 +766,8 @@ export default function HomeView() {
                     maxWidth: "500px",
                   }}
                 >
-                  Lights, bull bars, engines, gearboxes and more for your Ranger. Quality used parts, checked,
-                  photographed and delivered.
+                  Recycled, quality used parts for your Ranger: lights, bull bars, engines, gearboxes and more.
+                  Checked, photographed and delivered.
                 </p>{" "}
                 <div style={{ marginTop: "clamp(16px, 2.6vh, 26px)", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <Link href="/shop" className="hero-btn hero-btn-primary">
@@ -720,7 +816,7 @@ export default function HomeView() {
                   }}
                 >
                   <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: "#f08c2e" }} />
-                  Toyota Hilux specialists
+                  Recycled · Toyota Hilux specialists
                 </span>{" "}
                 <h1
                   className="hero-title"
@@ -747,8 +843,8 @@ export default function HomeView() {
                     maxWidth: "500px",
                   }}
                 >
-                  From headlights and turbos to diffs and suspension. Not online yet? Send us the part name or a photo
-                  and we’ll reply with photos and a price.
+                  Recycled, quality used Hilux parts, from headlights and turbos to diffs and suspension. Not online
+                  yet? Send us a photo and we’ll find it.
                 </p>{" "}
                 <div style={{ marginTop: "clamp(16px, 2.6vh, 26px)", display: "flex", flexWrap: "wrap", gap: "10px" }}>
                   <Link href="/shop" className="hero-btn hero-btn-light">
@@ -1008,12 +1104,12 @@ export default function HomeView() {
             </div>{" "}
             {v.isVehicle ? (
               <>
-                <div className="fq-row">
+                <div className="vq-row">
                   <span>Most searched:</span>
-                  <button type="button" className={`fq-chip${v.isRanger ? " is-on" : ""}`} onClick={v.pickRanger}>
+                  <button type="button" className={`vq-chip${v.isRanger ? " is-on" : ""}`} onClick={v.pickRanger}>
                     Ford Ranger
                   </button>
-                  <button type="button" className={`fq-chip${v.isHilux ? " is-on" : ""}`} onClick={v.pickHilux}>
+                  <button type="button" className={`vq-chip${v.isHilux ? " is-on" : ""}`} onClick={v.pickHilux}>
                     Toyota Hilux
                   </button>
                 </div>{" "}
@@ -1502,6 +1598,7 @@ export default function HomeView() {
         <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "112px 24px 0" }}>
           <JustArrivedCarousel />
         </section>{" "}
+        <RecycledSection />
         {/* CTA cards (promo style): tinted card, photo on the right fading into the tint.
             Photos from Pexels: yard 35503906 · workshop 8478259. */}
         <section className="cta-grid" aria-label="Help finding and fitting parts">

@@ -539,6 +539,10 @@ export default function ContactView() {
           buttonHref="#message"
           items={[
             {
+              q: "What are recycled parts?",
+              a: "Recycled (quality used) parts are original parts taken from 4x4s we’ve dismantled at our yard. We check each one, photograph it, and sell it for less than a new part. Ford Ranger and Toyota Hilux are our specialty.",
+            },
+            {
               q: "Do you deliver nationwide?",
               a: "Yes. Parts are packed and shipped across the country, and you get tracking by SMS. Delivery time depends on where you are. You can also collect from the yard.",
             },

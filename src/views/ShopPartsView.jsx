@@ -334,7 +334,7 @@ export default function ShopPartsView() {
                     maxWidth: "520px",
                   }}
                 >
-                  Genuine used parts, checked and photographed. Pick your vehicle to see only what fits.
+                  Recycled, quality used parts, checked and photographed. Pick your vehicle to see only what fits.
                 </p>{" "}
                 <form
                   role="search"
