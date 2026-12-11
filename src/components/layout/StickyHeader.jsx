@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Phone, X } from "lucide-react";
+import { ChevronRight, MessageCircle, PackageSearch, Phone, ShoppingCart, User, X } from "lucide-react";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 
 const NAV = [
@@ -21,11 +21,11 @@ const NAV = [
   { label: "Fitting", href: "/fitting", on: (p) => p.startsWith("/fitting") },
   { label: "Contact", href: "/contact", on: (p) => p.startsWith("/contact") },
 ];
-// Extra links that only the phone menu shows.
+// Quick links that only the phone menu shows, as tiles under the main links.
 const MORE = [
-  { label: "Request a part", href: "/request-part", on: (p) => p.startsWith("/request-part") },
-  { label: "My account", href: "/profile", on: (p) => p.startsWith("/profile") || p.startsWith("/orders") },
-  { label: "Cart", href: "/cart", on: (p) => p.startsWith("/cart") },
+  { label: "Request a part", href: "/request-part", Icon: PackageSearch, on: (p) => p.startsWith("/request-part") },
+  { label: "My account", href: "/profile", Icon: User, on: (p) => p.startsWith("/profile") || p.startsWith("/orders") },
+  { label: "Cart", href: "/cart", Icon: ShoppingCart, on: (p) => p.startsWith("/cart") },
 ];
 
 // Pages with their own full-height layout and no site header.
@@ -144,21 +144,37 @@ export default function StickyHeader() {
             </button>
           </div>
           <nav className="sm-links" aria-label="Menu">
-            {[...NAV, ...MORE].map((item) => {
+            {NAV.map((item, i) => {
               const active = item.on(pathname);
               return (
                 <Link
                   key={item.label}
                   href={item.href}
                   className={`sm-link${active ? " is-active" : ""}`}
+                  style={{ "--i": i }}
                   aria-current={active ? "page" : undefined}
                   onClick={close}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {active ? <i className="sm-dot" aria-hidden="true" /> : <ChevronRight size={20} aria-hidden="true" />}
                 </Link>
               );
             })}
           </nav>
+          <div className="sm-quick">
+            {MORE.map(({ label, href, Icon, on }) => (
+              <Link
+                key={label}
+                href={href}
+                className={`sm-tile${on(pathname) ? " is-active" : ""}`}
+                aria-current={on(pathname) ? "page" : undefined}
+                onClick={close}
+              >
+                <Icon size={22} aria-hidden="true" />
+                <span>{label}</span>
+              </Link>
+            ))}
+          </div>
           <div className="sm-actions">
             <a href="tel:+61755504000" className="sm-btn sm-btn-light">
               <Phone size={18} aria-hidden="true" />
