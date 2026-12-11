@@ -120,9 +120,47 @@ a:hover {
     padding-right: 16px !important;
     gap: 10px !important;
   }
-  /* Phones: the copy sits over the photo, so darken it evenly instead of only from the left. */
+  /* Phones: photo on top so the whole vehicle shows, solid dark below it for the copy. */
+  .hero-bg {
+    bottom: auto !important;
+    height: 340px;
+  }
+  .hero-bg img {
+    transform: none !important;
+  }
+  .hero-bg-1 img {
+    object-position: 90% 50% !important;
+  }
+  .hero-bg-2 img {
+    object-position: 56% 50% !important;
+  }
+  .hero-bg-3 img {
+    object-position: 62% 50% !important;
+  }
   .hero-scrim {
-    background: linear-gradient(180deg, rgba(8, 10, 14, 0.62) 0%, rgba(8, 10, 14, 0.58) 50%, rgba(8, 10, 14, 0.74) 100%) !important;
+    background:
+      linear-gradient(180deg, rgba(8, 10, 14, 0.6) 0px, rgba(8, 10, 14, 0) 150px),
+      linear-gradient(180deg, rgba(15, 18, 22, 0) 230px, #0f1216 350px) !important;
+  }
+  .hero-copy {
+    align-content: end !important;
+    padding-top: 200px !important;
+    padding-bottom: 4px;
+  }
+  .hero-title {
+    font-size: clamp(29px, 8.4vw, 36px) !important;
+    line-height: 1.08 !important;
+  }
+  .hero-lede {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    max-width: none !important;
+  }
+  /* The two buttons share the row (and wrap on the narrowest phones). */
+  .hero-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 16px;
   }
   /* Slider row: drop the "01 / 03" counter so the dots and arrows fit. */
   .hero-count {

@@ -501,7 +501,7 @@ export default function HomeView() {
               background: "#0f1216",
             }}
           >
-            <div style={{ position: "absolute", inset: "0", opacity: v.s0, transition: "opacity 1s ease" }}>
+            <div className="hero-bg hero-bg-1" style={{ position: "absolute", inset: "0", opacity: v.s0, transition: "opacity 1s ease" }}>
               <img
                 src="/assets/hero/ranger.jpg"
                 fetchPriority="high"
@@ -516,7 +516,7 @@ export default function HomeView() {
                 }}
               />
             </div>{" "}
-            <div style={{ position: "absolute", inset: "0", opacity: v.s1, transition: "opacity 1s ease" }}>
+            <div className="hero-bg hero-bg-2" style={{ position: "absolute", inset: "0", opacity: v.s1, transition: "opacity 1s ease" }}>
               <img
                 src="/assets/hero/hilux.jpg"
                 alt="Toyota Hilux kicking up dust on a dirt track"
@@ -530,7 +530,7 @@ export default function HomeView() {
                 }}
               />
             </div>{" "}
-            <div style={{ position: "absolute", inset: "0", opacity: v.s2, transition: "opacity 1s ease" }}>
+            <div className="hero-bg hero-bg-3" style={{ position: "absolute", inset: "0", opacity: v.s2, transition: "opacity 1s ease" }}>
               <img
                 src="/assets/hero/workshop.jpg"
                 alt="Mechanic fitting a part under the bonnet in the workshop"
@@ -700,6 +700,7 @@ export default function HomeView() {
               </div>{" "}
             </header>{" "}
             <div
+              className="hero-copy"
               style={{
                 position: "relative",
                 zIndex: "2",
