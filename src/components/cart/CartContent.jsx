@@ -7,7 +7,7 @@ import { ArrowLeft, Check, Lock, Minus, Plus, ShieldCheck } from "lucide-react";
 const ITEMS = [
   { name: "Headlight assembly, left side", meta: "Checked · Toyota Hilux 2016–2020 · 1 in stock", price: 180, img: "/assets/products/headlight.jpg" },
   { name: "Fog lights with bezels, pair", meta: "Checked · Toyota Hilux 2016–2020 · 1 in stock", price: 110, img: "/assets/categories/lights.jpg" },
-  { name: "Front coil-over struts", meta: "Tested · Toyota Hilux 2015–2020 · 2 in stock", price: 260, img: "/assets/products/struts.jpg" },
+  { name: "Front coil-over struts", meta: "Tested · Ford Ranger 2012–2022 · 2 in stock", price: 260, img: "/assets/products/struts.jpg" },
 ];
 
 const EXTRAS = [
@@ -41,7 +41,7 @@ export default function CartContent({ v }) {
                   </div>
                   <span className="ct-fits">
                     <Check size={15} strokeWidth={2.5} aria-hidden="true" />
-                    Everything fits your 2018 Toyota Hilux
+                    Everything fits your saved vehicles
                   </span>
                 </header>
                 <ul className="ac-list">
@@ -181,7 +181,7 @@ export default function CartContent({ v }) {
         {v.isEmpty ? (
           <div className="or-card or-empty">
             <h3>Your cart is empty</h3>
-            <p>Find parts that fit your 2018 Toyota Hilux, or ask us to look for one.</p>
+            <p>Find parts that fit your Hilux or Ranger, or ask us to look for one.</p>
             <div className="ct-empty-actions">
               <button type="button" className="ac-btn" onClick={v.restore}>
                 Undo remove

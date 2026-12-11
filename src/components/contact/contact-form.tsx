@@ -9,7 +9,7 @@ const TOPICS = [
   {
     name: "Find a part",
     label: "Which part do you need?",
-    hint: "e.g. Left headlight for a 2018 Hilux, or a part number",
+    hint: "e.g. Left headlight for a Ranger or Hilux, or a part number",
     icon: (
       <>
         <circle cx="11" cy="11" r="7" />
@@ -32,7 +32,7 @@ const TOPICS = [
   {
     name: "Fitting question",
     label: "Your fitting question",
-    hint: "e.g. Can you fit a headlight on a 2018 Hilux at the yard?",
+    hint: "e.g. Can you fit a headlight on my Ranger at the yard?",
     icon: <path d="M15 4a5 5 0 0 0-4.6 7L3 18.4 5.6 21l7.4-7.4A5 5 0 0 0 20 9l-3 3-3-1-1-3z" />,
   },
   {
@@ -130,7 +130,7 @@ export default function ContactForm() {
               </label>
               <label className="cf-field">
                 <span>Vehicle</span>
-                <input type="text" placeholder="e.g. 2018 Toyota Hilux SR5" />
+                <input type="text" placeholder="e.g. 2019 Ford Ranger XLT" />
               </label>
               <label className="cf-field is-wide">
                 <span>

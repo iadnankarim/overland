@@ -675,12 +675,12 @@ export default function ProfileView() {
                   <li className="ac-row">
                     <span className="ac-mark" aria-hidden="true">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d={MAKE_LOGO_PATHS.nissan} />
+                        <path d={MAKE_LOGO_PATHS.ford} />
                       </svg>
                     </span>
                     <div className="ac-main">
-                      <strong>2012 Nissan Patrol Y61</strong>
-                      <span>Saved vehicle</span>
+                      <strong>2016 Ford Ranger XLT</strong>
+                      <span>3.2L diesel · Manual</span>
                     </div>
                     <div className="ac-actions">
                       <Link href="/shop" className="ac-link">

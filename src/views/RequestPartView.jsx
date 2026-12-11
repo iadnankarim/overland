@@ -545,9 +545,14 @@ export default function RequestPartView() {
                         alignItems: "center",
                         justifyContent: "center",
                         flex: "none",
+                        overflow: "hidden",
                       }}
                     >
-                      <img src="/assets/vehicle-sand.svg" alt="" style={{ width: "78px" }} />
+                      <img
+                        src="/assets/vehicles/hilux-thumb.jpg"
+                        alt="2018 Toyota Hilux SR5"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
                     </span>{" "}
                     <span style={{ flex: "1", display: "flex", flexDirection: "column", gap: "2px" }}>
                       <span style={{ fontSize: "13px", color: "#5b6470" }}>From your garage</span>
@@ -567,11 +572,11 @@ export default function RequestPartView() {
                         Make
                         <select value={v.make ?? ""} onChange={v.on_make}>
                           <option value="">Select make</option>
+                          <option>Ford</option>
                           <option>Toyota</option>
                           <option>Nissan</option>
                           <option>Mitsubishi</option>
                           <option>Isuzu</option>
-                          <option>Ford</option>
                           <option>Land Rover</option>
                           <option>Other</option>
                         </select>
@@ -590,7 +595,7 @@ export default function RequestPartView() {
                     <div>
                       <label className="field" style={{ borderColor: v.eModelBd }}>
                         Model
-                        <input type="text" value={v.model ?? ""} onChange={v.on_model} placeholder="e.g. Hilux" />
+                        <input type="text" value={v.model ?? ""} onChange={v.on_model} placeholder="e.g. Ranger or Hilux" />
                       </label>
                       {v.eModel ? (
                         <>

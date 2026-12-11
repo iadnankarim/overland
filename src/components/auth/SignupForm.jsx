@@ -3,7 +3,7 @@
 import Link from "next/link";
 import AuthShell, { Field, GoogleButton, Heading, PasswordField } from "./AuthShell";
 
-const MAKES = ["Toyota", "Nissan", "Mitsubishi", "Isuzu", "Ford"];
+const MAKES = ["Ford", "Toyota", "Nissan", "Mitsubishi", "Isuzu"];
 
 export default function SignupForm({ v }) {
   return (
@@ -71,7 +71,7 @@ export default function SignupForm({ v }) {
                   </select>
                 </Field>
                 <Field label="Model">
-                  <input type="text" value={v.model} onChange={v.onModel} placeholder="e.g. Hilux" />
+                  <input type="text" value={v.model} onChange={v.onModel} placeholder="e.g. Ranger" />
                 </Field>
                 <Field label="Year">
                   <input type="text" inputMode="numeric" value={v.year} onChange={v.onYear} placeholder="2018" />

@@ -14,14 +14,14 @@ const TYPES = ["All lights", "Headlights", "Tail lights", "Fog lights", "Indicat
 const PRODUCTS = [
   { title: "Headlight assembly, left side", vehicle: "Toyota Hilux · 2016–2020", img: "/assets/products/headlight.jpg", badge: "Checked", hilux: true, ship: true, price: "$180", stock: 1 },
   { title: "Headlight assembly, right side", vehicle: "Toyota Hilux · 2016–2020", img: "/assets/lights/headlight-right.jpg", pos: "35% 60%", badge: "Checked", hilux: true, ship: true, price: "$180", stock: 1 },
-  { title: "LED headlight, left side", vehicle: "LandCruiser 200 · 2016–2021", img: "/assets/lights/headlight-led.jpg", badge: "Tested", ship: false },
+  { title: "LED headlight, left side", vehicle: "Ford Ranger · 2015–2018", img: "/assets/lights/headlight-led.jpg", badge: "Tested", ship: false },
   { title: "Tail light, right side", vehicle: "Toyota Hilux · 2015–2020", img: "/assets/lights/tail-right.jpg", badge: "Checked", hilux: true, ship: true, price: "$95", stock: 2 },
   { title: "Tail light, left side", vehicle: "Ford Ranger PX · 2015–2018", img: "/assets/products/taillight.jpg", badge: "Minor marks", ship: true, price: "$90", stock: 1 },
-  { title: "Tail lights, pair", vehicle: "Nissan Patrol Y61", img: "/assets/lights/tail-pair.jpg", badge: "Pair", ship: true, price: "$220", stock: 1 },
+  { title: "Tail lights, pair", vehicle: "Ford Ranger PX · 2015–2018", img: "/assets/lights/tail-pair.jpg", badge: "Pair", ship: true, price: "$220", stock: 1 },
   { title: "Fog lights with bezels, pair", vehicle: "Toyota Hilux · 2016–2020", img: "/assets/lights/fog-pair.jpg", badge: "Pair", hilux: true, ship: true, price: "$110", stock: 1 },
   { title: "Fog light, left side", vehicle: "Isuzu D-Max · 2017–2020", img: "/assets/lights/fog-left.jpg", pos: "85% 60%", badge: "Checked", ship: true, price: "$65", stock: 3 },
   { title: "Mirror indicator, right side", vehicle: "Toyota Hilux · 2015–2020", img: "/assets/products/mirror.jpg", badge: "Checked", hilux: true, ship: true, price: "$75", stock: 2 },
-  { title: "Front indicator, left side", vehicle: "LandCruiser 79 Series", img: "/assets/lights/indicator-front.jpg", badge: "Checked", ship: true, price: "$55", stock: 2 },
+  { title: "Front indicator, left side", vehicle: "Ford Ranger PX · 2015–2018", img: "/assets/lights/indicator-front.jpg", badge: "Checked", ship: true, price: "$55", stock: 2 },
   { title: '32" LED light bar with brackets', vehicle: "Universal fit", img: "/assets/lights/light-bar.jpg", pos: "40% 50%", badge: "Tested", hilux: true, ship: true, price: "$260", stock: 1 },
   { title: '9" LED driving lights, pair', vehicle: "Universal fit", img: "/assets/lights/driving.jpg", zoom: "75% 100%", badge: "Pair", hilux: true, ship: false, price: "$190", stock: 1 },
 ];

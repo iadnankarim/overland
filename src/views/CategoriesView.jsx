@@ -304,7 +304,7 @@ export default function CategoriesView() {
               </div>
               <div className="sp-vehicle-body">
                 <div className="sp-vehicle-img">
-                  <img src="/assets/vehicle-sand.svg" alt="" />
+                  <img src="/assets/vehicles/hilux-thumb.jpg" alt="2018 Toyota Hilux SR5" />
                 </div>
                 <div style={{ minWidth: "0" }}>
                   <p className="sp-vehicle-name">2018 Toyota Hilux SR5</p>
