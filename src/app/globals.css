@@ -6163,7 +6163,7 @@ html {
      links readable over light sections too. One flat layer, no pill inside the pill. */
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%),
-    rgba(14, 18, 24, 0.55);
+    rgba(14, 18, 24, 0.62);
   -webkit-backdrop-filter: blur(36px) saturate(170%);
   backdrop-filter: blur(36px) saturate(170%);
   box-shadow:
@@ -6190,9 +6190,9 @@ html {
   display: inline-flex;
   align-items: center;
   height: 40px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -6200,17 +6200,22 @@ html {
   text-shadow: 0 1px 3px rgba(8, 10, 14, 0.45);
   transition:
     background 0.2s,
+    box-shadow 0.2s,
     color 0.2s;
 }
 .sh-link:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
+/* Selected page: a soft lit segment inside the glass (not a solid white pill), white text. */
 .sh-link.is-active,
 .sh-link.is-active:hover {
-  background: #ffffff;
-  color: #1b1f24;
-  text-shadow: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.12) 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 12px -4px rgba(8, 10, 14, 0.4);
 }
 .sh-link:focus-visible {
   outline: 2px solid #ffffff;
