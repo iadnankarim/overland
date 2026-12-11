@@ -327,13 +327,14 @@ export default function HomeView() {
           >
             <div style={{ position: "absolute", inset: "0", opacity: v.s0, transition: "opacity 1s ease" }}>
               <img
-                src="/assets/hero-desert.svg"
-                alt="A 4x4 crossing desert dunes at sunset"
+                src="/assets/hero/ranger.jpg"
+                fetchPriority="high"
+                alt="Ford Ranger 4x4 with bull bar parked on the road"
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  objectPosition: "70% 50%",
+                  objectPosition: "80% 50%",
                   transform: `scale(${v.k0 ?? ""})`,
                   transition: "transform 7s ease-out",
                 }}
@@ -341,13 +342,13 @@ export default function HomeView() {
             </div>{" "}
             <div style={{ position: "absolute", inset: "0", opacity: v.s1, transition: "opacity 1s ease" }}>
               <img
-                src="/assets/hero-mountain.svg"
-                alt="A 4x4 with headlights on under a mountain night sky"
+                src="/assets/hero/hilux.jpg"
+                alt="Toyota Hilux kicking up dust on a dirt track"
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  objectPosition: "70% 50%",
+                  objectPosition: "58% 50%",
                   transform: `scale(${v.k1 ?? ""})`,
                   transition: "transform 7s ease-out",
                 }}
@@ -355,8 +356,8 @@ export default function HomeView() {
             </div>{" "}
             <div style={{ position: "absolute", inset: "0", opacity: v.s2, transition: "opacity 1s ease" }}>
               <img
-                src="/assets/hero-forest.svg"
-                alt="A 4x4 climbing a forest trail at dawn"
+                src="/assets/hero/workshop.jpg"
+                alt="Mechanic fitting a part under the bonnet in the workshop"
                 style={{
                   width: "100%",
                   height: "100%",
@@ -371,9 +372,10 @@ export default function HomeView() {
               style={{
                 position: "absolute",
                 inset: "0",
-                // Left scrim keeps the copy readable on every slide; bottom scrim sits under the slider controls.
+                // Left scrim keeps the copy readable on every slide; top scrim keeps the nav readable on bright
+                // photos; bottom scrim sits under the slider controls.
                 background:
-                  "linear-gradient(90deg, rgba(8,10,14,0.86) 0%, rgba(8,10,14,0.58) 38%, rgba(8,10,14,0.12) 66%, rgba(8,10,14,0) 82%), linear-gradient(0deg, rgba(8,10,14,0.55) 0%, rgba(8,10,14,0) 32%)",
+                  "linear-gradient(90deg, rgba(8,10,14,0.86) 0%, rgba(8,10,14,0.58) 38%, rgba(8,10,14,0.12) 66%, rgba(8,10,14,0) 82%), linear-gradient(180deg, rgba(8,10,14,0.6) 0%, rgba(8,10,14,0) 26%), linear-gradient(0deg, rgba(8,10,14,0.55) 0%, rgba(8,10,14,0) 32%)",
               }}
             />{" "}
             <header
