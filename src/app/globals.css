@@ -6152,18 +6152,18 @@ html {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 68px;
-  padding: 0 10px 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  height: 66px;
+  padding: 0 10px 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  /* Frosted glass like the vehicle card: the page shows through, blurred. The dark tint keeps the white
-     text readable over the light sections too. */
-  background: rgba(13, 17, 23, 0.55);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  backdrop-filter: blur(22px) saturate(140%);
+  /* Dark frosted glass. Opaque enough that the photo or text behind never fights with the links, soft enough
+     to still read as glass. One flat layer: links sit directly on the bar, no pill inside the pill. */
+  background: rgba(14, 18, 24, 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 14px 40px -12px rgba(8, 10, 14, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -14px rgba(0, 0, 0, 0.6);
 }
 .sh-logo {
   flex: none;
@@ -6177,18 +6177,14 @@ html {
 }
 .sh-nav {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   margin: 0 auto;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
 }
 .sh-link {
   display: inline-flex;
   align-items: center;
-  height: 38px;
-  padding: 0 22px;
+  height: 40px;
+  padding: 0 18px;
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.78);
   font-size: 15px;
@@ -6200,6 +6196,7 @@ html {
     color 0.2s;
 }
 .sh-link:hover {
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
 .sh-link.is-active,
@@ -6231,6 +6228,19 @@ html {
 .sh .hs-trigger {
   width: 44px;
   height: 44px;
+}
+/* Flat icon buttons: the bar is already the glass, so no second blur layer. */
+.sh .sh-btn,
+.sh .hs-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sh .sh-btn:hover,
+.sh .hs-trigger:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 .sh .hs-box {
   height: 44px;
