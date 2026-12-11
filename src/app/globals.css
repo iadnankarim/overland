@@ -5880,10 +5880,138 @@ header:has(.hs.is-open) {
 }
 
 /* Shop by vehicle (home): two big photo cards for Ranger and Hilux. */
-.sv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+/* The section: heading with arrows on the right, the card row, dots under it. */
+.sv {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 96px 24px 0;
+}
+.sv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.sv-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #2b6cc4;
+}
+.sv-heading {
+  margin: 8px 0 0;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.sv-sub {
+  margin: 10px 0 0;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #5b6470;
+}
+.sv-arrows {
+  display: flex;
+  gap: 10px;
+}
+.sv-arrow {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #d3d8df;
+  background: #ffffff;
+  color: #1b1f24;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.sv-arrow.is-next {
+  border-color: #1b1f24;
+  background: #1b1f24;
+  color: #ffffff;
+}
+.sv-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sv-arrow:focus-visible,
+.sv-dot:focus-visible {
+  outline: 2px solid #2b6cc4;
+  outline-offset: 3px;
+}
+.sv-clip {
+  overflow: hidden;
+}
+.sv-slide .sv-card {
+  height: 100%;
+}
+/* Darker bottom half so the title stays readable over bright photo areas (the Hilux headlight). */
+.sv-slide .sv-card::after {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 10, 14, 0.92) 0%,
+    rgba(8, 10, 14, 0.78) 46%,
+    rgba(8, 10, 14, 0.25) 78%,
+    rgba(8, 10, 14, 0) 100%
+  );
+}
+.sv-slide .sv-title {
+  font-size: clamp(24px, 2.1vw, 30px);
+}
+/* Same text-block height on every card, so the titles line up across the row. */
+@media (min-width: 641px) {
+  .sv-slide .sv-text {
+    min-height: 4.65em;
+  }
+  .sv-slide .sv-chips {
+    min-height: 62px;
+    align-content: flex-start;
+  }
+}
+.sv-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+.sv-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c4cad3;
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+.sv-dot.is-on {
+  width: 22px;
+  background: #1b1f24;
+}
+@media (max-width: 640px) {
+  /* Phones: the row runs to the screen edge so the next card peeks in. */
+  .sv {
+    padding-top: 72px;
+  }
+  .sv-clip {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+  .sv-arrow {
+    width: 44px;
+    height: 44px;
+  }
 }
 .sv-card {
   position: relative;
@@ -5986,9 +6114,6 @@ header:has(.hs.is-open) {
   background: #f1f3f6;
 }
 @media (max-width: 800px) {
-  .sv-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .sv-card {
     min-height: 400px;
     padding: 24px;

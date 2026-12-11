@@ -8,6 +8,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import HelpBand from "@/components/layout/HelpBand";
 import Swipe, { SwipeDots } from "@/components/ui/swipe";
+import VehicleCarousel from "@/components/home/vehicle-carousel";
 import JustArrivedCarousel from "@/components/home/just-arrived-carousel";
 import MakesLogoCloud from "@/components/home/makes-logo-cloud";
 import { DCLogic, useDC, dcBool } from "@/proto/runtime";
@@ -307,83 +308,6 @@ function PromoBanners() {
       </section>
       <SwipeDots target={ref} label="Offer" />
     </div>
-  );
-}
-
-// Ranger and Hilux spotlight: the two vehicles most of the business is about. Photos from Pexels
-// (free licence): Ranger 16058147 · Hilux 19143577.
-const SPOTLIGHT = [
-  {
-    brand: "Ford",
-    title: "Ford Ranger parts",
-    text: "Lights, bull bars, engines, gearboxes, diffs and body panels for your Ranger, checked and photographed.",
-    chips: ["Lights", "Bull bars", "Engines", "Gearboxes"],
-    cta: "Shop Ranger parts",
-    img: "/assets/vehicles/ranger.jpg",
-    alt: "Orange Ford Ranger Wildtrak",
-  },
-  {
-    brand: "Toyota",
-    title: "Toyota Hilux parts",
-    text: "Headlights, turbos, diffs, suspension and body parts for your Hilux, tested before they are listed.",
-    chips: ["Lights", "Turbos", "Diffs", "Suspension"],
-    cta: "Shop Hilux parts",
-    img: "/assets/vehicles/hilux.jpg",
-    alt: "Close-up of a Toyota Hilux headlight",
-  },
-];
-
-function VehicleSpotlight() {
-  return (
-    <section
-      aria-labelledby="sv-title"
-      style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}
-    >
-      <div style={{ marginBottom: "32px" }}>
-        <span
-          style={{
-            fontSize: "14px",
-            fontWeight: "500",
-            letterSpacing: "1.5px",
-            textTransform: "uppercase",
-            color: "#2b6cc4",
-          }}
-        >
-          Shop by vehicle
-        </span>
-        <h2
-          id="sv-title"
-          style={{
-            margin: "8px 0 0",
-            fontSize: "clamp(26px, 2.6vw, 36px)",
-            fontWeight: "700",
-            letterSpacing: "-1px",
-            lineHeight: "1.1",
-          }}
-        >
-          Ford Ranger and Toyota Hilux specialists
-        </h2>
-      </div>
-      <Swipe className="sv-grid" bleed width="88%" label="Vehicle">
-        {SPOTLIGHT.map((c) => (
-          <Link key={c.title} href="/shop" className="sv-card" aria-label={`${c.cta}`}>
-            <img src={c.img} alt={c.alt} loading="lazy" decoding="async" />
-            <span className="sv-tag">{c.brand}</span>
-            <h3 className="sv-title">{c.title}</h3>
-            <p className="sv-text">{c.text}</p>
-            <ul className="sv-chips">
-              {c.chips.map((chip) => (
-                <li key={chip}>{chip}</li>
-              ))}
-            </ul>
-            <span className="sv-cta">
-              {c.cta}
-              <PromoArrow />
-            </span>
-          </Link>
-        ))}
-      </Swipe>
-    </section>
   );
 }
 
@@ -1509,7 +1433,7 @@ export default function HomeView() {
             ) : null}{" "}
           </form>{" "}
         </section>{" "}
-        <VehicleSpotlight />
+        <VehicleCarousel />
         <section style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "96px 24px 0" }}>
           <div
             style={{
